@@ -1,0 +1,72 @@
+name: Otomatik Kontrol
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  kalite-ve-test:
+    name: Test, lint, tip kontrolü ve derleme
+    runs-on: ubuntu-latest
+    steps:
+      - name: Kodu indir
+        uses: actions/checkout@v4
+
+      - name: Node.js kur
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Bağımlılıkları yükle
+        run: npm ci
+
+      - name: Örnek ortam dosyasını hazırla
+        run: cp .env.example .env
+
+      - name: Lint kontrolü
+        run: npm run lint
+
+      - name: Tip kontrolü
+        run: npm run typecheck
+
+      - name: Testleri çalıştır
+        run: npm test
+
+      - name: Üretim derlemesi
+        run: npm run build
+
+  gizli-anahtar-taramasi:
+    name: Gizli anahtar taraması
+    runs-on: ubuntu-latest
+    steps:
+      - name: Kodu geçmişiyle indir
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: İzlenen .env dosyası olmadığını doğrula
+        run: |
+          if git ls-files --error-unmatch .env >/dev/null 2>&1; then
+            echo "Hata: .env dosyası git tarafından izleniyor."
+            exit 1
+          fi
+
+      - name: İstemci tarafında NEXT_PUBLIC API anahtarı olmadığını doğrula
+        run: |
+          if grep -rnE "NEXT_PUBLIC_[A-Z0-9_]*(KEY|SECRET|TOKEN)" src/ 2>/dev/null; then
+            echo "Hata: İstemci tarafına açık API anahtarı değişkeni bulundu."
+            exit 1
+          fi
+
+      - name: Gitleaks ile gizli anahtar taraması
+        run: |
+          GITLEAKS_VERSION=8.24.2
+          curl -sSfL "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz" | tar -xz -C /tmp gitleaks
+          /tmp/gitleaks detect --source . --verbose --redact
