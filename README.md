@@ -13,16 +13,19 @@ git clone https://github.com/Iuppitter/ders-planlama.git
 cd ders-planlama
 npm install
 cp .env.example .env
+npm run db:kur
 npm run dev
 ```
 
-Uygulama http://localhost:3000 adresinde açılır.
+`npm run db:kur`, `dev.db` adlı SQLite dosyasını oluşturur ve sentetik örnek verileri yükler. Uygulama http://localhost:3000 adresinde örnek öğrenciler ve ders kataloğuyla açılır.
 
 ## Komutlar
 
 | Komut | İşi |
 | --- | --- |
 | `npm run dev` | Geliştirme sunucusunu başlatır |
+| `npm run db:kur` | Migration'ları uygular, veri tabanı boşsa örnek veriyi yükler |
+| `npm run db:sifirla` | **Yerel veri tabanını siler** ve örnek veriyle yeniden kurar |
 | `npm test` | Testleri çalıştırır |
 | `npm run lint` | Kod kurallarını denetler |
 | `npm run typecheck` | TypeScript tiplerini denetler |
@@ -31,4 +34,5 @@ Uygulama http://localhost:3000 adresinde açılır.
 ## Belgeler
 
 - [Proje planı](docs/proje-plani.md)
+- [Veri modeli](docs/veri-modeli.md)
 - [Risk kaydı](docs/risk-kaydi.md)

@@ -1,0 +1,207 @@
+// Alanların anlamı: docs/veri-modeli.md
+// CHECK kısıtları Prisma şemasında yazılamaz; ilk migration dosyasında elle eklendi.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+enum DonemAdi {
+  GUZ
+  BAHAR
+}
+
+enum KayitDurumu {
+  DEVAM
+  GECTI
+  KALDI
+}
+
+enum PlanDurumu {
+  TASLAK
+  INCELEMEDE
+  DUZELTME_ISTENDI
+  ONAYLANDI
+}
+
+enum DanismanKarari {
+  ONAYLANDI
+  DUZELTME_ISTENDI
+}
+
+enum OneriKarari {
+  BEKLIYOR
+  KABUL
+  DUZENLENDI
+  RED
+}
+
+model Ogrenci {
+  id       Int          @id @default(autoincrement())
+  takmaAd  String       @unique
+  hedef    String
+  seviye   Int
+  kayitlar DersKaydi[]
+  planlar  DonemPlani[]
+}
+
+model Danisman {
+  id               Int                       @id @default(autoincrement())
+  takmaAd          String                    @unique
+  degerlendirmeler DanismanDegerlendirmesi[]
+}
+
+model Ders {
+  id                 Int               @id @default(autoincrement())
+  kod                String            @unique
+  ad                 String
+  akts               Int
+  onKosullari        OnKosul[]         @relation("DersinOnKosullari")
+  onKosulOlduklari   OnKosul[]         @relation("OnKosulOlanDers")
+  kayitlar           DersKaydi[]
+  planDetaylari      DonemPlaniDetay[]
+  onerildikleri      AiOneriDersi[]    @relation("OnerilenDers")
+  yerineSecildikleri AiOneriDersi[]    @relation("SecilenDers")
+}
+
+model OnKosul {
+  dersId        Int
+  onKosulDersId Int
+  ders          Ders @relation("DersinOnKosullari", fields: [dersId], references: [id], onDelete: Cascade)
+  onKosulDers   Ders @relation("OnKosulOlanDers", fields: [onKosulDersId], references: [id], onDelete: Restrict)
+
+  @@id([dersId, onKosulDersId])
+  @@index([onKosulDersId])
+}
+
+model Donem {
+  id       Int          @id @default(autoincrement())
+  /// Akademik yılın başladığı yıl: 2026-2027 için 2026
+  yil      Int
+  ad       DonemAdi
+  maxAkts  Int
+  kayitlar DersKaydi[]
+  planlar  DonemPlani[]
+
+  @@unique([yil, ad])
+}
+
+model DersKaydi {
+  id        Int         @id @default(autoincrement())
+  ogrenciId Int
+  dersId    Int
+  donemId   Int
+  durum     KayitDurumu
+  ogrenci   Ogrenci     @relation(fields: [ogrenciId], references: [id], onDelete: Cascade)
+  ders      Ders        @relation(fields: [dersId], references: [id], onDelete: Restrict)
+  donem     Donem       @relation(fields: [donemId], references: [id], onDelete: Restrict)
+
+  @@unique([ogrenciId, dersId, donemId])
+  @@index([dersId])
+  @@index([donemId])
+}
+
+model DonemPlani {
+  id               Int                       @id @default(autoincrement())
+  ogrenciId        Int
+  donemId          Int
+  durum            PlanDurumu                @default(TASLAK)
+  olusturulma      DateTime                  @default(now())
+  guncellenme      DateTime                  @updatedAt
+  ogrenci          Ogrenci                   @relation(fields: [ogrenciId], references: [id], onDelete: Cascade)
+  donem            Donem                     @relation(fields: [donemId], references: [id], onDelete: Restrict)
+  dersler          DonemPlaniDetay[]
+  degerlendirmeler DanismanDegerlendirmesi[]
+  oneriler         AiOneri[]
+
+  @@unique([ogrenciId, donemId])
+  @@index([donemId])
+}
+
+model DonemPlaniDetay {
+  id     Int        @id @default(autoincrement())
+  planId Int
+  dersId Int
+  plan   DonemPlani @relation(fields: [planId], references: [id], onDelete: Cascade)
+  ders   Ders       @relation(fields: [dersId], references: [id], onDelete: Restrict)
+
+  @@unique([planId, dersId])
+  @@index([dersId])
+}
+
+model DanismanDegerlendirmesi {
+  id         Int            @id @default(autoincrement())
+  planId     Int
+  danismanId Int
+  karar      DanismanKarari
+  yorum      String?
+  tarih      DateTime       @default(now())
+  plan       DonemPlani     @relation(fields: [planId], references: [id], onDelete: Restrict)
+  danisman   Danisman       @relation(fields: [danismanId], references: [id], onDelete: Restrict)
+
+  @@index([planId])
+  @@index([danismanId])
+}
+
+model AiOneri {
+  id          Int            @id @default(autoincrement())
+  planId      Int
+  ozet        String
+  model       String
+  istemSurumu String
+  tarih       DateTime       @default(now())
+  plan        DonemPlani     @relation(fields: [planId], references: [id], onDelete: Cascade)
+  dersler     AiOneriDersi[]
+  uyarilar    AiOneriUyari[]
+
+  @@index([planId])
+}
+
+model AiOneriUyari {
+  id      Int     @id @default(autoincrement())
+  oneriId Int
+  metin   String
+  oneri   AiOneri @relation(fields: [oneriId], references: [id], onDelete: Cascade)
+
+  @@index([oneriId])
+}
+
+model AiOneriDersi {
+  id                        Int             @id @default(autoincrement())
+  oneriId                   Int
+  /// AI'nin yazdığı kod. Katalogda olmayabilir.
+  onerilenKod               String
+  /// Kod katalogda bulunduysa ilgili ders
+  dersId                    Int?
+  gerekce                   String
+  hedefDayanagi             Boolean
+  tamamlananDerslerDayanagi Boolean
+  planKisitlariDayanagi     Boolean
+  karar                     OneriKarari     @default(BEKLIYOR)
+  kararTarihi               DateTime?
+  /// Karar DUZENLENDI ise öğrencinin bunun yerine seçtiği ders
+  secilenDersId             Int?
+  oneri                     AiOneri         @relation(fields: [oneriId], references: [id], onDelete: Cascade)
+  ders                      Ders?           @relation("OnerilenDers", fields: [dersId], references: [id], onDelete: Restrict)
+  secilenDers               Ders?           @relation("SecilenDers", fields: [secilenDersId], references: [id], onDelete: Restrict)
+  ihlaller                  AiOneriIhlali[]
+
+  @@index([oneriId])
+  @@index([dersId])
+  @@index([secilenDersId])
+}
+
+model AiOneriIhlali {
+  id           Int          @id @default(autoincrement())
+  oneriDersiId Int
+  /// K-01, K-02, K-03 veya K-04
+  kuralNo      String
+  mesaj        String
+  oneriDersi   AiOneriDersi @relation(fields: [oneriDersiId], references: [id], onDelete: Cascade)
+
+  @@index([oneriDersiId])
+}
