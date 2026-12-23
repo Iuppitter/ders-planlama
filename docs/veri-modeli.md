@@ -4,113 +4,29 @@ P3-04 çıktısıdır: ER diyagramı, veri sözlüğü ve 3NF kontrolü. Dayand�
 
 ## ER diyagramı
 
-```mermaid
-erDiagram
-    Ogrenci ||--o{ DersKaydi : "alır"
-    Ogrenci ||--o{ DonemPlani : "kurar"
-    Donem ||--o{ DersKaydi : "döneminde"
-    Donem ||--o{ DonemPlani : "için"
-    Ders ||--o{ DersKaydi : "kaydedilir"
-    Ders ||--o{ DonemPlaniDetay : "planlanır"
-    Ders ||--o{ OnKosul : "ön koşul ister"
-    Ders ||--o{ OnKosul : "ön koşul olur"
-    DonemPlani ||--o{ DonemPlaniDetay : "içerir"
-    DonemPlani ||--o{ DanismanDegerlendirmesi : "değerlendirilir"
-    Danisman ||--o{ DanismanDegerlendirmesi : "yazar"
-    DonemPlani ||--o{ AiOneri : "için üretilir"
-    AiOneri ||--o{ AiOneriDersi : "önerir"
-    AiOneri ||--o{ AiOneriUyari : "uyarır"
-    Ders |o--o{ AiOneriDersi : "önerilen"
-    Ders |o--o{ AiOneriDersi : "yerine seçilen"
-    AiOneriDersi ||--o{ AiOneriIhlali : "ihlal eder"
+![Ders planlama veri tabanının ER diyagramı: 13 tablo, alanları, anahtarları ve ilişkileri](er-diyagrami.png)
 
-    Ogrenci {
-        int id PK
-        string takmaAd UK
-        string hedef
-        int seviye
-    }
-    Danisman {
-        int id PK
-        string takmaAd UK
-    }
-    Ders {
-        int id PK
-        string kod UK
-        string ad
-        int akts
-    }
-    OnKosul {
-        int dersId PK, FK
-        int onKosulDersId PK, FK
-    }
-    Donem {
-        int id PK
-        int yil
-        enum ad
-        int maxAkts
-    }
-    DersKaydi {
-        int id PK
-        int ogrenciId FK
-        int dersId FK
-        int donemId FK
-        enum durum
-    }
-    DonemPlani {
-        int id PK
-        int ogrenciId FK
-        int donemId FK
-        enum durum
-        datetime olusturulma
-        datetime guncellenme
-    }
-    DonemPlaniDetay {
-        int id PK
-        int planId FK
-        int dersId FK
-    }
-    DanismanDegerlendirmesi {
-        int id PK
-        int planId FK
-        int danismanId FK
-        enum karar
-        string yorum
-        datetime tarih
-    }
-    AiOneri {
-        int id PK
-        int planId FK
-        string ozet
-        string model
-        string istemSurumu
-        datetime tarih
-    }
-    AiOneriUyari {
-        int id PK
-        int oneriId FK
-        string metin
-    }
-    AiOneriDersi {
-        int id PK
-        int oneriId FK
-        string onerilenKod
-        int dersId FK
-        string gerekce
-        boolean hedefDayanagi
-        boolean tamamlananDerslerDayanagi
-        boolean planKisitlariDayanagi
-        enum karar
-        datetime kararTarihi
-        int secilenDersId FK
-    }
-    AiOneriIhlali {
-        int id PK
-        int oneriDersiId FK
-        string kuralNo
-        string mesaj
-    }
-```
+PK birincil anahtar, FK yabancı anahtar, UK benzersiz alandır. Çizgilerin uçlarındaki 1, 0..1 ve N kaç kayıt olabileceğini gösterir. Şema değişirse görsel ve aşağıdaki tablo da güncellenir.
+
+| Tablo | İlişki | Tablo | Kaç kayıt |
+| --- | --- | --- | --- |
+| Ogrenci | alır | DersKaydi | 1 – N |
+| Ogrenci | kurar | DonemPlani | 1 – N |
+| Donem | döneminde | DersKaydi | 1 – N |
+| Donem | için | DonemPlani | 1 – N |
+| Ders | kaydedilir | DersKaydi | 1 – N |
+| Ders | planlanır | DonemPlaniDetay | 1 – N |
+| Ders | ön koşul ister | OnKosul | 1 – N |
+| Ders | ön koşul olur | OnKosul | 1 – N |
+| DonemPlani | içerir | DonemPlaniDetay | 1 – N |
+| DonemPlani | değerlendirilir | DanismanDegerlendirmesi | 1 – N |
+| Danisman | yazar | DanismanDegerlendirmesi | 1 – N |
+| DonemPlani | için üretilir | AiOneri | 1 – N |
+| AiOneri | önerir | AiOneriDersi | 1 – N |
+| AiOneri | uyarır | AiOneriUyari | 1 – N |
+| Ders | önerilen | AiOneriDersi | 0..1 – N |
+| Ders | yerine seçilen | AiOneriDersi | 0..1 – N |
+| AiOneriDersi | ihlal eder | AiOneriIhlali | 1 – N |
 
 ## Veri sözlüğü
 
