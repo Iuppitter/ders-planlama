@@ -1,0 +1,172 @@
+{
+  "sentetik": true,
+  "aciklama": "P3-03.1 sentetik kural test veri seti. Bütün dersler, öğrenciler ve kurallar varsayımsaldır.",
+  "kaynak": "docs/analiz/03-ornek-kurallar.md",
+  "varsayilanDonem": {
+    "yil": 2026,
+    "ad": "GUZ",
+    "maxAkts": 30
+  },
+  "ornekOgrenci": {
+    "takmaAd": "ornek-ogrenci-1",
+    "hedef": "Veri ve yapay zekâ alanında ilerlemek",
+    "seviye": 2,
+    "gecmis": [
+      { "dersKodu": "ORN101", "durum": "GECTI", "donem": { "yil": 2025, "ad": "GUZ" } },
+      { "dersKodu": "ORN104", "durum": "GECTI", "donem": { "yil": 2025, "ad": "GUZ" } },
+      { "dersKodu": "ORN102", "durum": "GECTI", "donem": { "yil": 2025, "ad": "BAHAR" } },
+      { "dersKodu": "ORN103", "durum": "KALDI", "donem": { "yil": 2025, "ad": "BAHAR" } }
+    ]
+  },
+  "katalog": [
+    { "kod": "ORN101", "ad": "Programlamaya Giriş", "akts": 6, "onKosullar": [] },
+    { "kod": "ORN102", "ad": "Veri Yapıları", "akts": 6, "onKosullar": ["ORN101"] },
+    { "kod": "ORN103", "ad": "Ayrık Matematik", "akts": 5, "onKosullar": [] },
+    { "kod": "ORN104", "ad": "Matematik I", "akts": 6, "onKosullar": [] },
+    { "kod": "ORN201", "ad": "Veri Tabanı Sistemleri", "akts": 6, "onKosullar": ["ORN102"] },
+    { "kod": "ORN202", "ad": "Algoritma Analizi", "akts": 6, "onKosullar": ["ORN102", "ORN103"] },
+    { "kod": "ORN203", "ad": "Web Programlama", "akts": 5, "onKosullar": ["ORN101"] },
+    { "kod": "ORN204", "ad": "İşletim Sistemleri", "akts": 6, "onKosullar": ["ORN102"] },
+    { "kod": "ORN205", "ad": "Olasılık ve İstatistik", "akts": 5, "onKosullar": ["ORN104"] },
+    { "kod": "ORN206", "ad": "Yazılım Mühendisliği", "akts": 5, "onKosullar": ["ORN102"] },
+    { "kod": "ORN207", "ad": "Teknik İletişim", "akts": 3, "onKosullar": [] },
+    { "kod": "ORN301", "ad": "Makine Öğrenmesi", "akts": 6, "onKosullar": ["ORN202", "ORN205"] }
+  ],
+  "vakalar": [
+    {
+      "id": "K01-GECER-01",
+      "kuralNo": "K-01",
+      "aciklama": "Ön koşulu önceki dönemde geçilmiş ders plana uygundur.",
+      "beklenen": "GECER",
+      "planDersKodlari": ["ORN201"],
+      "beklenenIhlalKurallari": []
+    },
+    {
+      "id": "K01-KALIR-01",
+      "kuralNo": "K-01",
+      "aciklama": "Ön koşulundan kalınmış ders plana eklenemez (AC-02).",
+      "beklenen": "KALIR",
+      "planDersKodlari": ["ORN202"],
+      "beklenenIhlalKurallari": ["K-01"],
+      "beklenenMesajParcalari": ["ORN202", "ORN103"]
+    },
+    {
+      "id": "K01-KALIR-02",
+      "kuralNo": "K-01",
+      "aciklama": "Ön koşul dersi aynı dönemde almak yeterli değildir.",
+      "beklenen": "KALIR",
+      "planDersKodlari": ["ORN103", "ORN202"],
+      "beklenenIhlalKurallari": ["K-01"],
+      "beklenenMesajParcalari": ["ORN202", "ORN103"]
+    },
+    {
+      "id": "K01-KALIR-03",
+      "kuralNo": "K-01",
+      "aciklama": "Birden çok ön koşulu eksik dersin tüm eksikleri bildirilir.",
+      "beklenen": "KALIR",
+      "planDersKodlari": ["ORN301"],
+      "beklenenIhlalKurallari": ["K-01"],
+      "beklenenMesajParcalari": ["ORN301", "ORN202", "ORN205"]
+    },
+    {
+      "id": "K02-GECER-01",
+      "kuralNo": "K-02",
+      "aciklama": "Sınırın altındaki 27 AKTS plan kabul edilir.",
+      "beklenen": "GECER",
+      "planDersKodlari": ["ORN103", "ORN201", "ORN203", "ORN204", "ORN205"],
+      "beklenenIhlalKurallari": []
+    },
+    {
+      "id": "K02-GECER-02",
+      "kuralNo": "K-02",
+      "aciklama": "Tam 30 AKTS sınırındaki plan kabul edilir (AC-03).",
+      "beklenen": "GECER",
+      "planDersKodlari": ["ORN103", "ORN201", "ORN203", "ORN204", "ORN205", "ORN207"],
+      "beklenenIhlalKurallari": []
+    },
+    {
+      "id": "K02-KALIR-01",
+      "kuralNo": "K-02",
+      "aciklama": "30 AKTS sınırını aşan 32 AKTS plan ihlal üretir (AC-03).",
+      "beklenen": "KALIR",
+      "planDersKodlari": ["ORN103", "ORN201", "ORN203", "ORN204", "ORN205", "ORN206"],
+      "beklenenIhlalKurallari": ["K-02"],
+      "beklenenMesajParcalari": ["32", "30"]
+    },
+    {
+      "id": "K03-GECER-01",
+      "kuralNo": "K-03",
+      "aciklama": "Daha önce kalınan ders yeniden alınabilir.",
+      "beklenen": "GECER",
+      "planDersKodlari": ["ORN103"],
+      "beklenenIhlalKurallari": []
+    },
+    {
+      "id": "K03-KALIR-01",
+      "kuralNo": "K-03",
+      "aciklama": "Daha önce geçilen ders yeniden alınamaz (AC-12).",
+      "beklenen": "KALIR",
+      "planDersKodlari": ["ORN102"],
+      "beklenenIhlalKurallari": ["K-03"],
+      "beklenenMesajParcalari": ["ORN102"]
+    },
+    {
+      "id": "K03-KALIR-02",
+      "kuralNo": "K-03",
+      "aciklama": "Aynı ders aynı plana iki kez eklenemez (AC-12).",
+      "beklenen": "KALIR",
+      "planDersKodlari": ["ORN201", "ORN201"],
+      "beklenenIhlalKurallari": ["K-03"],
+      "beklenenMesajParcalari": ["ORN201"]
+    },
+    {
+      "id": "K04-GECER-01",
+      "kuralNo": "K-04",
+      "aciklama": "Katalogda bulunan ders önerisi kabul edilir.",
+      "beklenen": "GECER",
+      "planDersKodlari": ["ORN205"],
+      "beklenenIhlalKurallari": []
+    },
+    {
+      "id": "K04-KALIR-01",
+      "kuralNo": "K-04",
+      "aciklama": "Katalogda bulunmayan ders önerisi reddedilir (AC-05).",
+      "beklenen": "KALIR",
+      "planDersKodlari": ["ORN999"],
+      "beklenenIhlalKurallari": ["K-04"]
+    },
+    {
+      "id": "K05-GECER-01",
+      "kuralNo": "K-05",
+      "aciklama": "Aynı günde saatleri ayrı olan iki ders çakışmaz.",
+      "beklenen": "GECER",
+      "dersSaatleri": [
+        { "dersKodu": "ORN201", "gun": "Pazartesi", "baslangic": "09:00", "bitis": "12:00" },
+        { "dersKodu": "ORN203", "gun": "Pazartesi", "baslangic": "13:00", "bitis": "15:00" }
+      ],
+      "beklenenIhlalKurallari": []
+    },
+    {
+      "id": "K05-GECER-02",
+      "kuralNo": "K-05",
+      "aciklama": "Biri bitince diğeri başlayan dersler çakışmaz.",
+      "beklenen": "GECER",
+      "dersSaatleri": [
+        { "dersKodu": "ORN201", "gun": "Pazartesi", "baslangic": "09:00", "bitis": "12:00" },
+        { "dersKodu": "ORN204", "gun": "Pazartesi", "baslangic": "12:00", "bitis": "14:00" }
+      ],
+      "beklenenIhlalKurallari": []
+    },
+    {
+      "id": "K05-KALIR-01",
+      "kuralNo": "K-05",
+      "aciklama": "Aynı günde 11:00-12:00 arası ortak olan iki ders çakışır.",
+      "beklenen": "KALIR",
+      "dersSaatleri": [
+        { "dersKodu": "ORN201", "gun": "Pazartesi", "baslangic": "09:00", "bitis": "12:00" },
+        { "dersKodu": "ORN205", "gun": "Pazartesi", "baslangic": "11:00", "bitis": "13:00" }
+      ],
+      "beklenenIhlalKurallari": ["K-05"]
+    }
+  ]
+}
