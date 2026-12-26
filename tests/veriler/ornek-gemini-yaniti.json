@@ -1,0 +1,17 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "role": "model",
+        "parts": [
+          {
+            "text": "{\"ozet\":\"Makine Öğrenmesi dersine giden iki eksik ön koşula öncelik verildi.\",\"oneriler\":[{\"dersKodu\":\"ORN205\",\"gerekce\":\"Yapay zekâ hedefiniz için temel olan Makine Öğrenmesi dersinin ön koşuludur.\",\"dayanaklar\":[\"HEDEF\"]},{\"dersKodu\":\"ORN103\",\"gerekce\":\"Algoritma Analizi dersini açar.\",\"dayanaklar\":[\"HEDEF\",\"TAMAMLANAN_DERSLER\"]}],\"uyarilar\":[\"Ders saatleri bilinmediği için çakışma denetlenmedi.\"]}"
+          }
+        ]
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "modelVersion": "gemini-3.5-flash-lite"
+}
