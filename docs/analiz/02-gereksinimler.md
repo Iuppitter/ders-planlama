@@ -2,7 +2,7 @@
 
 İş: P3-02
 
-On fonksiyonel gereksinimin her biri en az bir ölçülebilir kabul testine bağlıdır. AC-01 ile AC-08 teknik şartnameden gelir; AC-09 ile AC-17 ekibin eklediği testlerdir.
+On fonksiyonel gereksinimin her biri en az bir ölçülebilir kabul testine bağlıdır. AC-01 ile AC-08 teknik şartnameden gelir; AC-09 ile AC-17 ekibin eklediği testlerdir. Hangi testin hangi gereksinimi doğruladığı [test eşleştirmesinde](05-test-eslestirmesi.md) yazar.
 
 ## Fonksiyonel gereksinimler
 

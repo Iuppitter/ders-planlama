@@ -115,6 +115,20 @@ describe("Öğrenci API (FR-01)", () => {
   });
 });
 
+describe("Ders durumu (FR-03)", () => {
+  it("üç geçilen dersi ve plandaki iki dersi ayrı listelerde döner (AC-11)", async () => {
+    const { id } = await veritabani.ogrenci.findUniqueOrThrow({ where: { takmaAd: "ornek-ogrenci-2" } });
+    const yanit = await ogrenciTekilRota.GET(new Request(`http://localhost/api/ogrenciler/${id}`), baglam(id));
+    expect(yanit.status).toBe(200);
+    const { kayitlar, planlar } = await yanit.json();
+
+    const gecilenler = kayitlar.filter((k: { durum: string }) => k.durum === "GECTI");
+    expect(gecilenler.map((k: { ders: { kod: string } }) => k.ders.kod).sort()).toEqual(["ORN101", "ORN102", "ORN103"]);
+    expect(planlar).toHaveLength(1);
+    expect(planlar[0].dersler.map((d: { ders: { kod: string } }) => d.ders.kod).sort()).toEqual(["ORN201", "ORN203"]);
+  });
+});
+
 describe("Ders API (FR-02, AC-10)", () => {
   it("danışman ders ekler, okur, günceller ve siler; öğrenci yalnızca okuyabilir", async () => {
     const orn101 = await veritabani.ders.findUniqueOrThrow({ where: { kod: "ORN101" } });
