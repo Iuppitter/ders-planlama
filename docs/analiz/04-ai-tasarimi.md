@@ -94,7 +94,22 @@ const OneriYaniti = z.object({
 }
 ```
 
-Gemini, yanıtı verilen JSON şemasına uydurabilir, fakat içeriğin doğru olduğunu garanti etmez; Google sonucu uygulamada ayrıca denetlemeyi önerir ([yapılandırılmış çıktı belgesi](https://aistudio.google.com/docs/structured-output?generate-content=true&hl=en)). Bu yüzden 4. ve 5. adımlar atlanamaz.
+Gemini, yanıtı verilen JSON şemasına uydurabilir, fakat içeriğin doğru olduğunu garanti etmez; Google sonucu uygulamada ayrıca denetlemeyi önerir ([yapılandırılmış çıktı belgesi](https://aistudio.google.com/docs/structured-output?generate-content=true&hl=en)). Bu yüzden 4. ve 5. adımlar atlanamaz. Modele gönderilen şemada `dersKodu`, alınabilecek derslerin kodlarıyla sınırlanır; bu yalnızca hatayı azaltır, denetimin yerini tutmaz.
+
+## API
+
+`POST /api/planlar/{id}/oneriler` yeni öneri ister, aynı adrese `GET` geçmişi okur. Kod `src/lib/ai/` klasöründedir.
+
+| Durum | HTTP | Yanıt |
+| --- | --- | --- |
+| Öneri üretildi | 201 | `{ "oneri": { … }, "mesaj": null }`; `oneri` geçmişteki kayıtla aynı biçimdedir |
+| Öneri listesi boş | 201 | `oneri.dersler` boş, `mesaj` dolu |
+| Alınabilecek ders kalmadı | 200 | `{ "oneri": null, "mesaj": "…" }` |
+| Servis hatası | 429, 502, 503 | `{ "hata": "…", "detay": { "tur": "…" } }` |
+
+`tur` değerleri `ULASILAMIYOR`, `SINIR_DOLDU`, `KAPALI` ve `GECERSIZ_YANIT`’tır. Ekran `mesaj` veya `hata` metnini olduğu gibi gösterebilir.
+
+Önerilerin kural denetimi (5. adım) P3-16’da eklenecektir. O zamana kadar yeni önerilerin `ihlaller` listesi boştur ve “kurallara uygun” anlamına gelmez. Kurala aykırı ders yine de plana eklenemez; karar API’si kuralları kendisi çalıştırır.
 
 ## Tavsiye etiketi
 
@@ -125,7 +140,7 @@ Hiçbir hata planı değiştirmez ve elle planlama her durumda açık kalır.
 | --- | --- | --- |
 | 20 saniyede yanıt gelmez veya bağlantı kurulamaz | Çağrıyı keser | Öneri servisine şu anda ulaşılamıyor. Planınızı elle kurmaya devam edebilirsiniz. |
 | Kota veya günlük çağrı sınırı doldu | Yeni çağrı yapmaz | Bugünkü öneri sınırı doldu. Planınızı elle kurabilirsiniz. |
-| Anahtar eksik veya geçersiz | Sunucu kaydına yalnızca hata türünü yazar | Öneri servisi şu anda kapalı. |
+| Anahtar eksik veya geçersiz | Sunucu kaydına yalnızca hata türünü ve HTTP kodunu yazar | Öneri servisi şu anda kapalı. |
 | Yanıt şemaya uymuyor | Yanıtı atar | Geçerli bir öneri üretilemedi. Yeniden deneyebilirsiniz. |
 | Öneri listesi boş | Varsa uyarıları gösterir | Bu bilgilerle uygun bir öneri bulunamadı. |
 | Bir öneri kurala uymuyor | O öneriyi işaretler, diğerlerini gösterir | Kurallara uymuyor: nedeni yazılır. |
@@ -152,7 +167,7 @@ Hiçbir hata planı değiştirmez ve elle planlama her durumda açık kalır.
 ## Model ve maliyet sınırı
 
 - Başlangıç modeli Gemini 3.5 Flash-Lite’tır. Model adı ortam değişkeninde durur ve her öneriyle birlikte kaydedilir.
-- Hedef maliyet 0 dolardır; ücretsiz katman kullanılır. Uygulama günde en fazla 50 çağrı yapar (öneri).
+- Hedef maliyet 0 dolardır; ücretsiz katman kullanılır. Uygulama günde en fazla 50 çağrı yapar (öneri). Gün Türkiye saatine göre değişir; başarısız çağrılar da sayılır.
 - Otomatik testler gerçek servisi çağırmaz, kayıtlı örnek yanıt kullanır.
 
 ## Bilinen sınırlar

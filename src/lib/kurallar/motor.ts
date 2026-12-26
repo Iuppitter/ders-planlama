@@ -62,7 +62,7 @@ function tekrarIhlalleri(tekilDersler: PlanDersi[], dersler: PlanDersi[], gecile
 }
 
 /** Aynı akademik yılda güz, bahardan önce gelir. */
-function onceMi(a: Donem, b: Donem): boolean {
+export function onceMi(a: Donem, b: Donem): boolean {
   return a.yil !== b.yil ? a.yil < b.yil : a.ad === "GUZ" && b.ad === "BAHAR";
 }
 

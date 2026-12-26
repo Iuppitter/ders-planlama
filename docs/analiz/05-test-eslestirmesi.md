@@ -2,7 +2,7 @@
 
 İş: P3-19.1. Son güncelleme: 26 Aralık 2026.
 
-On gereksinimin yedisi sunucu tarafında test edilmiştir. FR-07 kısmen test edilmiştir: öğrenci kararı kaydedilir, fakat tavsiye etiketini gösteren ekran henüz yoktur. AI servisine bağlı iki gereksinimin (FR-06, FR-09) kodu henüz yazılmadığı için testi yoktur; testi hangi işin ekleyeceği aşağıda yazar.
+On gereksinimin sekizi sunucu tarafında test edilmiştir. İkisi kısmen test edilmiştir. FR-06’da öneri servisi örnek yanıtla denenir, önerinin kural denetimi (AC-05) henüz yoktur. FR-07’de öğrenci kararı kaydedilir, tavsiye etiketini gösteren ekran henüz yoktur.
 
 Otomatik testler API’yi, kural motorunu ve veri tabanını denetler. Ekranlar bitmediği için hiçbir kabul testi henüz ekranda denenmemiştir.
 
@@ -15,10 +15,10 @@ Otomatik testler API’yi, kural motorunu ve veri tabanını denetler. Ekranlar 
 | FR-03 | Ders durumu | AC-11 | `api` | Sunucu testi var |
 | FR-04 | Dönem planı | AC-01 | `api` | Sunucu testi var |
 | FR-05 | Kural motoru | AC-02, AC-03, AC-12 | `kural-motoru`, `kural-test-verisi`, `plan-denetimi`, `api` | Sunucu testi var |
-| FR-06 | AI önerisi | AC-04, AC-05 | #17 ve #22 ile eklenecek | Test yok |
+| FR-06 | AI önerisi | AC-04, AC-05 | `oneri-servisi`; kural denetimi #22 ile eklenecek | Kısmi |
 | FR-07 | Öneri kararı | AC-13 | `oneri-karari`; tavsiye etiketi #18 ile eklenecek | Kısmi |
 | FR-08 | Öneri geçmişi | AC-07 | `oneri-gecmisi`, `oneri-karari`, `veritabani` | Sunucu testi var |
-| FR-09 | Hata akışı | AC-06 | #17 ile eklenecek | Test yok |
+| FR-09 | Hata akışı | AC-06 | `oneri-servisi` | Sunucu testi var |
 | FR-10 | Danışman | AC-14, AC-15, AC-16, AC-17 | `danisman-degerlendirmesi`, `api` | Sunucu testi var |
 
 Test dosyaları `tests/` klasöründedir ve adları `.test.ts` ile biter.
@@ -30,9 +30,9 @@ Test dosyaları `tests/` klasöründedir ve adları `.test.ts` ile biter.
 | AC-01 | FR-04 | `api`: “plan oluşturur, okur, kural motoruyla günceller, incelemeye gönderir ve siler” | Ekran: #13 |
 | AC-02 | FR-05 | `kural-motoru`: “ön koşulundan kalınan dersi eksik dersin koduyla bildirir”<br>`plan-denetimi`: “kayıtlı plandaki eksik ön koşulu bulur” | Ekran: #13 |
 | AC-03 | FR-05 | `kural-motoru`: “sınırın altındaki ve tam sınırdaki planı kabul eder”, “sınırı aşan planı toplam ve sınırla bildirir”<br>`plan-denetimi`: “kayıtlı plandaki AKTS aşımını bulur” | Ekran: #13 |
-| AC-04 | FR-06 | Yok | Servis: #17, ekran: #18 |
+| AC-04 | FR-06 | `oneri-servisi`: “gerekçeli öneriyi modelin sırasıyla döner ve geçmişe kaydeder” | Gerçek modelin önerisi hedefle ilgili mi: #23, ekran: #18 |
 | AC-05 | FR-06 | Yok | Öneri denetimi: #22 |
-| AC-06 | FR-09 | Yok | Servis: #17, hata mesajı: #18 |
+| AC-06 | FR-09 | `oneri-servisi`: “servis kapalıyken hata döner, plan bozulmaz ve elle ders eklenir” | Hata mesajının ekranı: #18 |
 | AC-07 | FR-08 | `oneri-gecmisi`: “öneriyi, gerekçeyi, dayanakları, model sürümünü ve kural ihlalini döner”, “her karar türünü tarihiyle geri okur; yeni öneri önce gelir”<br>`oneri-karari`: “verilen karar, gerekçe ve model sürümü geçmişten geri okunur” | Ekran: #18 |
 | AC-08 | Kurulum | Anahtar taraması her PR’da çalışır (`.github/workflows/ci.yml`) | Boş klasöre kurulum elle denenir: #25 |
 | AC-09 | FR-01 | `api`: “öğrenci ekler, okur, günceller, boş hedefi reddeder ve siler” | Alanın yanındaki hata: #13 |
