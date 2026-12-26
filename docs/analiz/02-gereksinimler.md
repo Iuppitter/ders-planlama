@@ -42,7 +42,7 @@ Bir plan dört durumdan birindedir: Taslak, İncelemede, Düzeltme istendi, Onay
 | --- | --- | --- | --- | --- |
 | Taslak | İncelemeye gönder | Öğrenci | İncelemede | Planda en az bir ders var |
 | İncelemede | Dersleri değiştir | Öğrenci | İncelemede | Yok |
-| İncelemede | Onayla | Danışman | Onaylandı | Kural ihlali yok; yorum isteğe bağlı |
+| İncelemede | Onayla | Danışman | Onaylandı | Planda en az bir ders var, kural ihlali yok; yorum isteğe bağlı |
 | İncelemede | Düzeltme iste | Danışman | Düzeltme istendi | Yorum zorunlu |
 | Düzeltme istendi | Yeniden gönder | Öğrenci | İncelemede | Planda en az bir ders var |
 | Onaylandı | Dersleri değiştir | Öğrenci | İncelemede | Yok |
