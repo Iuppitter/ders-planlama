@@ -13,6 +13,7 @@ const testOrtam = await vi.hoisted(async () => {
   return { klasor, url };
 });
 
+import * as kararRota from "@/app/api/oneri-dersleri/[id]/route";
 import * as planTekilRota from "@/app/api/planlar/[id]/route";
 import * as onerilerRota from "@/app/api/planlar/[id]/oneriler/route";
 import { veritabani } from "@/lib/veritabani";
@@ -192,6 +193,110 @@ describe("AI öneri servisi (FR-06)", () => {
     expect((await oneriIste("abc")).status).toBe(400);
     expect((await oneriIste(999_999)).status).toBe(404);
     expect(geminiFetch).not.toHaveBeenCalled();
+  });
+});
+
+describe("AI önerisinin kural denetimi (AC-05)", () => {
+  const satir = (dersKodu: string) => ({ dersKodu, gerekce: `${dersKodu} gerekçesi`, dayanaklar: ["HEDEF"] });
+  const kabulEt = (id: number) =>
+    kararRota.PATCH(
+      new Request("http://localhost", {
+        method: "PATCH",
+        headers: { "x-rol": "ogrenci" },
+        body: JSON.stringify({ karar: "KABUL" }),
+      }),
+      baglam(id),
+    );
+
+  it("katalogda olmayan ve ön koşulu eksik öneriyi işaretler, geçerli öneriyi korur (AC-05)", async () => {
+    modelYaziyor({
+      ozet: "Karma öneri.",
+      oneriler: [satir("ORN999"), satir("ORN202"), satir("ORN205")],
+      uyarilar: [],
+    });
+
+    const yanit = await oneriIste();
+    expect(yanit.status).toBe(201);
+    const { oneri } = await yanit.json();
+
+    expect(oneri.dersler).toMatchObject([
+      {
+        onerilenKod: "ORN999",
+        ders: null,
+        ihlaller: [{ kuralNo: "K-04", mesaj: "ORN999 ders kataloğunda yok." }],
+      },
+      {
+        onerilenKod: "ORN202",
+        ders: { kod: "ORN202" },
+        ihlaller: [{ kuralNo: "K-01", mesaj: "ORN202 için önce ORN103 dersini geçmelisiniz." }],
+      },
+      {
+        onerilenKod: "ORN205",
+        ders: { kod: "ORN205" },
+        ihlaller: [],
+      },
+    ]);
+
+    // İhlalli öneriler geçmişte de aynı ihlallerle okunur ve plana eklenemez; geçerli öneri eklenir.
+    expect(await gecmisOku()).toEqual([oneri]);
+    expect((await kabulEt(oneri.dersler[0].id)).status).toBe(409);
+    expect((await kabulEt(oneri.dersler[1].id)).status).toBe(409);
+    expect((await kabulEt(oneri.dersler[2].id)).status).toBe(200);
+  });
+
+  it("AKTS aşımı ve tekrar ihlallerini işaretler (AC-05)", async () => {
+    await planKur(["ORN103", "ORN201", "ORN203", "ORN204", "ORN205"]); // 27 AKTS; yalnızca 3 AKTS kalır
+    modelYaziyor({
+      ozet: "Sınır ve tekrar denetimi.",
+      oneriler: [satir("ORN206"), satir("ORN102"), satir("ORN203"), satir("ORN207")],
+      uyarilar: [],
+    });
+
+    const { oneri } = await (await oneriIste()).json();
+    expect(oneri.dersler).toMatchObject([
+      {
+        onerilenKod: "ORN206",
+        ihlaller: [{ kuralNo: "K-02", mesaj: "Plan 32 AKTS; bu dönemin sınırı 30 AKTS." }],
+      },
+      {
+        onerilenKod: "ORN102",
+        ihlaller: [
+          { kuralNo: "K-02", mesaj: "Plan 33 AKTS; bu dönemin sınırı 30 AKTS." },
+          { kuralNo: "K-03", mesaj: "ORN102 dersini zaten geçtiniz." },
+        ],
+      },
+      {
+        onerilenKod: "ORN203",
+        ihlaller: [{ kuralNo: "K-03", mesaj: "ORN203 planda birden çok kez var." }],
+      },
+      {
+        onerilenKod: "ORN207",
+        ihlaller: [],
+      },
+    ]);
+
+    expect((await kabulEt(oneri.dersler[0].id)).status).toBe(409);
+    expect((await kabulEt(oneri.dersler[1].id)).status).toBe(409);
+    expect((await kabulEt(oneri.dersler[2].id)).status).toBe(409);
+    expect((await kabulEt(oneri.dersler[3].id)).status).toBe(200);
+  });
+
+  it("plandaki başka bir dersin ihlalini geçerli öneriye yazmaz (AC-05)", async () => {
+    await planKur(["ORN202"]); // Planda önceden ön koşulu eksik ders var
+    modelYaziyor({
+      ozet: "Geçerli öneri.",
+      oneriler: [satir("ORN201"), satir("ORN301")],
+      uyarilar: [],
+    });
+
+    const { oneri } = await (await oneriIste()).json();
+    expect(oneri.dersler).toMatchObject([
+      { onerilenKod: "ORN201", ihlaller: [] },
+      {
+        onerilenKod: "ORN301",
+        ihlaller: [{ kuralNo: "K-01", mesaj: "ORN301 için önce ORN202 ve ORN205 derslerini geçmelisiniz." }],
+      },
+    ]);
   });
 });
 
