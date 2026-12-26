@@ -115,7 +115,7 @@ Her önerinin üstünde ve öneri geçmişinde şu metin görünür:
 | Düzenlendi | Öğrenci önerilen ders yerine başka bir ders seçti | Seçilen ders eklenir |
 | Reddedildi | Ders istenmedi | Yok |
 
-Karar her ders için ayrı verilir.
+Karar her ders için ayrı ve bir kez verilir. Öğrenci sonradan vazgeçerse planı elle değiştirir; geçmişteki karar korunur.
 
 ## Hata durumları
 

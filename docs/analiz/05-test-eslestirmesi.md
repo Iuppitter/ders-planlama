@@ -2,7 +2,7 @@
 
 İş: P3-19.1. Son güncelleme: 26 Aralık 2026.
 
-On gereksinimin altısı sunucu tarafında test edilmiştir. FR-08 kısmen test edilmiştir: kayıtlı öneri ve karar geri okunur, fakat kararı kaydeden kod henüz yoktur. AI’ye bağlı üç gereksinimin (FR-06, FR-07, FR-09) kodu henüz yazılmadığı için testi yoktur; testi hangi işin ekleyeceği aşağıda yazar.
+On gereksinimin yedisi sunucu tarafında test edilmiştir. FR-07 kısmen test edilmiştir: öğrenci kararı kaydedilir, fakat tavsiye etiketini gösteren ekran henüz yoktur. AI servisine bağlı iki gereksinimin (FR-06, FR-09) kodu henüz yazılmadığı için testi yoktur; testi hangi işin ekleyeceği aşağıda yazar.
 
 Otomatik testler API’yi, kural motorunu ve veri tabanını denetler. Ekranlar bitmediği için hiçbir kabul testi henüz ekranda denenmemiştir.
 
@@ -16,8 +16,8 @@ Otomatik testler API’yi, kural motorunu ve veri tabanını denetler. Ekranlar 
 | FR-04 | Dönem planı | AC-01 | `api` | Sunucu testi var |
 | FR-05 | Kural motoru | AC-02, AC-03, AC-12 | `kural-motoru`, `kural-test-verisi`, `plan-denetimi`, `api` | Sunucu testi var |
 | FR-06 | AI önerisi | AC-04, AC-05 | #17 ve #22 ile eklenecek | Test yok |
-| FR-07 | Öneri kararı | AC-13 | #18 ile eklenecek | Test yok |
-| FR-08 | Öneri geçmişi | AC-07 | `oneri-gecmisi`, `veritabani`; kararın kaydedilmesi #18 ile eklenecek | Kısmi |
+| FR-07 | Öneri kararı | AC-13 | `oneri-karari`; tavsiye etiketi #18 ile eklenecek | Kısmi |
+| FR-08 | Öneri geçmişi | AC-07 | `oneri-gecmisi`, `oneri-karari`, `veritabani` | Sunucu testi var |
 | FR-09 | Hata akışı | AC-06 | #17 ile eklenecek | Test yok |
 | FR-10 | Danışman | AC-14, AC-15, AC-16, AC-17 | `danisman-degerlendirmesi`, `api` | Sunucu testi var |
 
@@ -33,13 +33,13 @@ Test dosyaları `tests/` klasöründedir ve adları `.test.ts` ile biter.
 | AC-04 | FR-06 | Yok | Servis: #17, ekran: #18 |
 | AC-05 | FR-06 | Yok | Öneri denetimi: #22 |
 | AC-06 | FR-09 | Yok | Servis: #17, hata mesajı: #18 |
-| AC-07 | FR-08 | Kısmi. `oneri-gecmisi`: “öneriyi, gerekçeyi, dayanakları, model sürümünü ve kural ihlalini döner”, “her karar türünü tarihiyle geri okur; yeni öneri önce gelir”<br>`veritabani`: “AI önerisinin kararı, tarihi ve seçilen dersi tutarlı olmalıdır” | Öğrenci kararının kaydedilmesi ve ekran: #18 |
+| AC-07 | FR-08 | `oneri-gecmisi`: “öneriyi, gerekçeyi, dayanakları, model sürümünü ve kural ihlalini döner”, “her karar türünü tarihiyle geri okur; yeni öneri önce gelir”<br>`oneri-karari`: “verilen karar, gerekçe ve model sürümü geçmişten geri okunur” | Ekran: #18 |
 | AC-08 | Kurulum | Anahtar taraması her PR’da çalışır (`.github/workflows/ci.yml`) | Boş klasöre kurulum elle denenir: #25 |
 | AC-09 | FR-01 | `api`: “öğrenci ekler, okur, günceller, boş hedefi reddeder ve siler” | Alanın yanındaki hata: #13 |
 | AC-10 | FR-02 | `api`: “danışman ders ekler, okur, günceller ve siler; öğrenci yalnızca okuyabilir” | Yok; ekranı planlanmadı (V-05) |
 | AC-11 | FR-03 | `api`: “üç geçilen dersi ve plandaki iki dersi ayrı listelerde döner” | Ekran: #13 |
 | AC-12 | FR-05 | `kural-motoru`: “geçilmiş dersi bildirir”, “planda iki kez bulunan dersi bir kez bildirir” | Ekran: #13 |
-| AC-13 | FR-07 | Yok | Karar ve tavsiye etiketi: #18 |
+| AC-13 | FR-07 | Kısmi. `oneri-karari`: “kabul edilen ve düzenlenen ders plana girer, reddedilen girmez” | Tavsiye etiketi ve ekran: #18 |
 | AC-14 | FR-10 | `danisman-degerlendirmesi`: “danışman planı onaylar; karar, yorum ve tarih kaydedilir”, “danışman yorumla düzeltme ister, yorumsuz istek reddedilir” | Ekran: #21 |
 | AC-15 | FR-10 | `danisman-degerlendirmesi`: “öğrenci rolü veya rolsüz istek değerlendirme yapamaz” | Yok; istek doğrudan API’ye gider |
 | AC-16 | FR-10 | `danisman-degerlendirmesi`: “32 AKTS'lik plan onaylanamaz, ihlal döner ve plan incelemede kalır” | Ekran: #21 |
