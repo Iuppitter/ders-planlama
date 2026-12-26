@@ -1,0 +1,54 @@
+# Gereksinim, kabul kriteri ve test eşleştirmesi
+
+İş: P3-19.1. Son güncelleme: 26 Aralık 2026.
+
+On gereksinimin altısı sunucu tarafında test edilmiştir, biri kısmen test edilmiştir. AI’ye bağlı üç gereksinimin (FR-06, FR-07, FR-09) kodu henüz yazılmadığı için testi yoktur; testi hangi işin ekleyeceği aşağıda yazar.
+
+Otomatik testler API’yi, kural motorunu ve veri tabanını denetler. Ekranlar bitmediği için hiçbir kabul testi henüz ekranda denenmemiştir.
+
+## Gereksinimden teste
+
+| No | Konu | Kabul testi | Testler | Durum |
+| --- | --- | --- | --- | --- |
+| FR-01 | Profil | AC-09 | `api` | Sunucu testi var |
+| FR-02 | Ders ve dönem bilgileri | AC-10 | `api` | Sunucu testi var |
+| FR-03 | Ders durumu | AC-11 | `api` | Sunucu testi var |
+| FR-04 | Dönem planı | AC-01 | `api` | Sunucu testi var |
+| FR-05 | Kural motoru | AC-02, AC-03, AC-12 | `kural-motoru`, `kural-test-verisi`, `plan-denetimi`, `api` | Sunucu testi var |
+| FR-06 | AI önerisi | AC-04, AC-05 | #17 ve #22 ile eklenecek | Test yok |
+| FR-07 | Öneri kararı | AC-13 | #18 ile eklenecek | Test yok |
+| FR-08 | Öneri geçmişi | AC-07 | `veritabani`; kalanı #19 ile eklenecek | Kısmi |
+| FR-09 | Hata akışı | AC-06 | #17 ile eklenecek | Test yok |
+| FR-10 | Danışman | AC-14, AC-15, AC-16, AC-17 | `danisman-degerlendirmesi`, `api` | Sunucu testi var |
+
+Test dosyaları `tests/` klasöründedir ve adları `.test.ts` ile biter.
+
+## Kabul kriterinden teste
+
+| No | Gereksinim | Doğrulayan test | Kalan |
+| --- | --- | --- | --- |
+| AC-01 | FR-04 | `api`: “plan oluşturur, okur, kural motoruyla günceller, incelemeye gönderir ve siler” | Ekran: #13 |
+| AC-02 | FR-05 | `kural-motoru`: “ön koşulundan kalınan dersi eksik dersin koduyla bildirir”<br>`plan-denetimi`: “kayıtlı plandaki eksik ön koşulu bulur” | Ekran: #13 |
+| AC-03 | FR-05 | `kural-motoru`: “sınırın altındaki ve tam sınırdaki planı kabul eder”, “sınırı aşan planı toplam ve sınırla bildirir”<br>`plan-denetimi`: “kayıtlı plandaki AKTS aşımını bulur” | Ekran: #13 |
+| AC-04 | FR-06 | Yok | Servis: #17, ekran: #18 |
+| AC-05 | FR-06 | Yok | Öneri denetimi: #22 |
+| AC-06 | FR-09 | Yok | Servis: #17, hata mesajı: #18 |
+| AC-07 | FR-08 | Kısmi. `veritabani`: “plan; dönemi, dersleri, değerlendirmesi ve AI önerisiyle okunur”, “AI önerisinin kararı, tarihi ve seçilen dersi tutarlı olmalıdır” | Gerekçe ve model sürümünün geri okunması: #19 |
+| AC-08 | Kurulum | Anahtar taraması her PR’da çalışır (`.github/workflows/ci.yml`) | Boş klasöre kurulum elle denenir: #25 |
+| AC-09 | FR-01 | `api`: “öğrenci ekler, okur, günceller, boş hedefi reddeder ve siler” | Alanın yanındaki hata: #13 |
+| AC-10 | FR-02 | `api`: “danışman ders ekler, okur, günceller ve siler; öğrenci yalnızca okuyabilir” | Yok; ekranı planlanmadı (V-05) |
+| AC-11 | FR-03 | `api`: “üç geçilen dersi ve plandaki iki dersi ayrı listelerde döner” | Ekran: #13 |
+| AC-12 | FR-05 | `kural-motoru`: “geçilmiş dersi bildirir”, “planda iki kez bulunan dersi bir kez bildirir” | Ekran: #13 |
+| AC-13 | FR-07 | Yok | Karar ve tavsiye etiketi: #18 |
+| AC-14 | FR-10 | `danisman-degerlendirmesi`: “danışman planı onaylar; karar, yorum ve tarih kaydedilir”, “danışman yorumla düzeltme ister, yorumsuz istek reddedilir” | Ekran: #21 |
+| AC-15 | FR-10 | `danisman-degerlendirmesi`: “öğrenci rolü veya rolsüz istek değerlendirme yapamaz” | Yok; istek doğrudan API’ye gider |
+| AC-16 | FR-10 | `danisman-degerlendirmesi`: “32 AKTS'lik plan onaylanamaz, ihlal döner ve plan incelemede kalır” | Ekran: #21 |
+| AC-17 | FR-10 | `danisman-degerlendirmesi`: “onaylı planın dersi değişince plan incelemeye döner, eski onay geçmişte kalır” | Ekran: #13 |
+
+`kural-test-verisi` dosyasındaki K-04 vakaları AC-05’i karşılamaz. Bu testler yalnızca örnek verinin tutarlılığını denetler; AI önerisini kataloğa göre denetleyen kod #22’de yazılacaktır.
+
+## Güncelleme
+
+- Bir kabul kriterinin testi eklendiğinde aynı PR’da bu tablo da güncellenir.
+- Test adının sonuna kabul kriterinin numarası yazılır, örneğin “(AC-11)”.
+- Uçtan uca denemeler (#25) bittiğinde ekran sütunundaki işler kapatılır.
