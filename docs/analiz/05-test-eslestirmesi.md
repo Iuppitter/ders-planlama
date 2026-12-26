@@ -2,7 +2,7 @@
 
 İş: P3-19.1. Son güncelleme: 26 Aralık 2026.
 
-On gereksinimin sekizi sunucu tarafında test edilmiştir. İkisi kısmen test edilmiştir. FR-06’da öneri servisi örnek yanıtla denenir, önerinin kural denetimi (AC-05) henüz yoktur. FR-07’de öğrenci kararı kaydedilir, tavsiye etiketini gösteren ekran henüz yoktur.
+On gereksinimin dokuzu sunucu tarafında test edilmiştir. Biri kısmen test edilmiştir. FR-07’de öğrenci kararı kaydedilir, tavsiye etiketini gösteren ekran henüz yoktur.
 
 Otomatik testler API’yi, kural motorunu ve veri tabanını denetler. Ekranlar bitmediği için hiçbir kabul testi henüz ekranda denenmemiştir.
 
@@ -15,7 +15,7 @@ Otomatik testler API’yi, kural motorunu ve veri tabanını denetler. Ekranlar 
 | FR-03 | Ders durumu | AC-11 | `api` | Sunucu testi var |
 | FR-04 | Dönem planı | AC-01 | `api` | Sunucu testi var |
 | FR-05 | Kural motoru | AC-02, AC-03, AC-12 | `kural-motoru`, `kural-test-verisi`, `plan-denetimi`, `api` | Sunucu testi var |
-| FR-06 | AI önerisi | AC-04, AC-05 | `oneri-servisi`; kural denetimi #22 ile eklenecek | Kısmi |
+| FR-06 | AI önerisi | AC-04, AC-05 | `oneri-servisi`, `oneri-karari` | Sunucu testi var |
 | FR-07 | Öneri kararı | AC-13 | `oneri-karari`; tavsiye etiketi #18 ile eklenecek | Kısmi |
 | FR-08 | Öneri geçmişi | AC-07 | `oneri-gecmisi`, `oneri-karari`, `veritabani` | Sunucu testi var |
 | FR-09 | Hata akışı | AC-06 | `oneri-servisi` | Sunucu testi var |
@@ -31,7 +31,7 @@ Test dosyaları `tests/` klasöründedir ve adları `.test.ts` ile biter.
 | AC-02 | FR-05 | `kural-motoru`: “ön koşulundan kalınan dersi eksik dersin koduyla bildirir”<br>`plan-denetimi`: “kayıtlı plandaki eksik ön koşulu bulur” | Ekran: #13 |
 | AC-03 | FR-05 | `kural-motoru`: “sınırın altındaki ve tam sınırdaki planı kabul eder”, “sınırı aşan planı toplam ve sınırla bildirir”<br>`plan-denetimi`: “kayıtlı plandaki AKTS aşımını bulur” | Ekran: #13 |
 | AC-04 | FR-06 | `oneri-servisi`: “gerekçeli öneriyi modelin sırasıyla döner ve geçmişe kaydeder” | Gerçek modelin önerisi hedefle ilgili mi: #23, ekran: #18 |
-| AC-05 | FR-06 | Yok | Öneri denetimi: #22 |
+| AC-05 | FR-06 | `oneri-servisi`: “katalogda olmayan ve ön koşulu eksik öneriyi işaretler, geçerli öneriyi korur (AC-05)”, “AKTS aşımı ve tekrar ihlallerini işaretler (AC-05)”<br>`oneri-karari`: “katalogda olmayan ve ön koşulu eksik öneri plana eklenemez, ama reddedilebilir” | Ekran: #18 |
 | AC-06 | FR-09 | `oneri-servisi`: “servis kapalıyken hata döner, plan bozulmaz ve elle ders eklenir” | Hata mesajının ekranı: #18 |
 | AC-07 | FR-08 | `oneri-gecmisi`: “öneriyi, gerekçeyi, dayanakları, model sürümünü ve kural ihlalini döner”, “her karar türünü tarihiyle geri okur; yeni öneri önce gelir”<br>`oneri-karari`: “verilen karar, gerekçe ve model sürümü geçmişten geri okunur” | Ekran: #18 |
 | AC-08 | Kurulum | Anahtar taraması her PR’da çalışır (`.github/workflows/ci.yml`) | Boş klasöre kurulum elle denenir: #25 |
@@ -45,7 +45,7 @@ Test dosyaları `tests/` klasöründedir ve adları `.test.ts` ile biter.
 | AC-16 | FR-10 | `danisman-degerlendirmesi`: “32 AKTS'lik plan onaylanamaz, ihlal döner ve plan incelemede kalır” | Ekran: #21 |
 | AC-17 | FR-10 | `danisman-degerlendirmesi`: “onaylı planın dersi değişince plan incelemeye döner, eski onay geçmişte kalır” | Ekran: #13 |
 
-`kural-test-verisi` dosyasındaki K-04 vakaları AC-05’i karşılamaz. Bu testler yalnızca örnek verinin tutarlılığını denetler; AI önerisini kataloğa göre denetleyen kod #22’de yazılacaktır.
+`kural-test-verisi` dosyasındaki K-04 vakaları yalnızca örnek verinin tutarlılığını denetler; AI önerisinin katalog, ön koşul, AKTS ve tekrar denetimi `oneri-servisi` testlerindedir (AC-05).
 
 ## Güncelleme
 

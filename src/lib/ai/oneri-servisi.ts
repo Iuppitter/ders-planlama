@@ -1,3 +1,4 @@
+import { oneriDersiniDenetle } from "@/lib/kurallar/plan-denetimi";
 import { veritabani } from "@/lib/veritabani";
 import { cagriHakkiKullan } from "./cagri-siniri";
 import { geminiAyari, geminidenOneriAl } from "./gemini";
@@ -28,17 +29,17 @@ function oneriyiKaydet(planId: number, model: string, { ozet, oneriler, uyarilar
     });
     // Prisma iç içe kayıtlarda sırayı korumaz; modelin sıralaması kaybolmasın diye tek tek eklenir.
     for (const { dersKodu, gerekce, dayanaklar } of tekil) {
-      const ders = await vt.ders.findUnique({ where: { kod: dersKodu }, select: { id: true } });
-      // P3-16: Öneri burada K-01–K-04 ile denetlenecek, sonuç `ihlaller` ilişkisine yazılacak.
+      const { dersId, ihlaller } = await oneriDersiniDenetle(vt, planId, dersKodu);
       await vt.aiOneriDersi.create({
         data: {
           oneriId,
           onerilenKod: dersKodu,
-          dersId: ders?.id ?? null,
+          dersId,
           gerekce,
           hedefDayanagi: dayanaklar.includes("HEDEF"),
           tamamlananDerslerDayanagi: dayanaklar.includes("TAMAMLANAN_DERSLER"),
           planKisitlariDayanagi: dayanaklar.includes("PLAN_KISITLARI"),
+          ihlaller: { create: ihlaller },
         },
       });
     }

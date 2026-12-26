@@ -109,7 +109,7 @@ Gemini, yanıtı verilen JSON şemasına uydurabilir, fakat içeriğin doğru ol
 
 `tur` değerleri `ULASILAMIYOR`, `SINIR_DOLDU`, `KAPALI` ve `GECERSIZ_YANIT`’tır. Ekran `mesaj` veya `hata` metnini olduğu gibi gösterebilir.
 
-Önerilerin kural denetimi (5. adım) P3-16’da eklenecektir. O zamana kadar yeni önerilerin `ihlaller` listesi boştur ve “kurallara uygun” anlamına gelmez. Kurala aykırı ders yine de plana eklenemez; karar API’si kuralları kendisi çalıştırır.
+Her öneri kaydedilmeden önce K-01–K-04 kurallarıyla denetlenir ve ihlalleri `ihlaller` alanında saklanır. Kurala aykırı ders plana eklenemez; karar API’si de kuralları kendisi yeniden çalıştırır.
 
 ## Tavsiye etiketi
 
