@@ -43,6 +43,11 @@ export async function PATCH(istek: Request, baglam: Baglam) {
     return hataYaniti("Onay ve düzeltme isteği danışman değerlendirmesi uç noktasından yapılır.", 400);
   }
 
+  // Dersleri yalnızca öğrenci değiştirir ve planı yalnızca öğrenci incelemeye gönderir (V-04).
+  if (rolOku(istek) === "danisman") {
+    return hataYaniti("Planı yalnızca öğrenci değiştirebilir.", 403);
+  }
+
   if (durum !== undefined && durum !== "INCELEMEDE") {
     return hataYaniti("Geçersiz plan durumu geçişi.", 400);
   }
