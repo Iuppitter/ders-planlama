@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <title>Ekran 4 — Danışman Değerlendirme (Masaüstü ve Mobil)</title>
+  <link rel="stylesheet" href="wireframe.css" />
+</head>
+<body>
+  <div class="board">
+    <header class="board-header">
+      <div>
+        <div class="board-kicker">P3-06 · Ekran Taslağı (Wireframe) · 4 / 4</div>
+        <h1 class="board-title">Danışman Değerlendirme Ekranı</h1>
+        <p class="board-subtitle">Öğrenci planı kuyruğu, ders geçmişi, canlı kural motoru denetimi, salt okunur AI öneri geçmişi, yorumlu onay / düzeltme isteme formu ve değerlendirme tarihçesi.</p>
+      </div>
+      <div class="board-meta">
+        <div class="tag-row">
+          <span class="spec-tag">FR-10</span>
+          <span class="spec-tag">FR-05</span>
+          <span class="spec-tag">NFR-01</span>
+          <span class="spec-tag">AC-14 · AC-15 · AC-16 · AC-17</span>
+        </div>
+        <div class="board-note">Rol: ornek-danisman-1 (sunucuda yetki kontrolü · V-02, V-03)</div>
+      </div>
+    </header>
+
+    <div class="canvas-row">
+      <!-- MASAÜSTÜ 1280px -->
+      <div class="viewport-col">
+        <div class="viewport-label">
+          <span>Masaüstü Görünümü — 1280 px</span>
+          <span>Sol: Öğrenci plan listesi · Sağ: İnceleme, AI geçmişi ve karar formu</span>
+        </div>
+        <div class="desktop-frame">
+          <div class="browser-chrome">
+            <div class="chrome-dots"><i></i><i></i><i></i></div>
+            <div class="chrome-url">http://localhost:3000/danisman</div>
+          </div>
+          <div class="desktop-viewport">
+            <div class="app-topbar">
+              <div class="app-brand">
+                <span class="brand-mark">DP</span>
+                <span>Ders Planlama</span>
+              </div>
+              <nav class="app-nav">
+                <span class="nav-item">Öğrenci Panosu</span>
+                <span class="nav-item">Ders Seçimi &amp; Plan</span>
+                <span class="nav-item">AI Önerileri</span>
+                <span class="nav-item active">Danışman</span>
+              </nav>
+              <div class="role-switch">
+                <label>Örnek kullanıcı:</label>
+                <div class="role-select" style="border-color:var(--primary);background:var(--primary-soft);color:var(--primary);">ornek-danisman-1 (Danışman) ▾</div>
+              </div>
+            </div>
+            <div class="synthetic-strip">
+              <span><strong>Yetki:</strong> Yalnızca danışman rolü onay / düzeltme isteği gönderebilir (AC-15). Dersleri yalnızca öğrenci değiştirir (V-04).</span>
+              <span>Tüm veriler sentetiktir (R-03)</span>
+            </div>
+
+            <div class="d-content">
+              <div class="page-head">
+                <div>
+                  <h2>Danışman İnceleme Paneli</h2>
+                  <p>Öğrenci planlarını, kural sonuçlarını ve AI öneri geçmişini incele; onayla veya yorum yazarak düzeltme iste.</p>
+                </div>
+                <span class="badge badge-info">● 1 plan incelemede</span>
+              </div>
+
+              <div class="grid-advisor">
+                <!-- Sol: Öğrenci / Plan kuyruğu -->
+                <aside class="card">
+                  <div class="card-head">
+                    <h3 class="card-title">Öğrenci Planları</h3>
+                    <span class="card-sub">Duruma göre</span>
+                  </div>
+                  <div class="field" style="margin-bottom:10px;">
+                    <label>Durum filtresi</label>
+                    <div class="select-box">Tümü ▾</div>
+                  </div>
+                  <div class="stack-sm">
+                    <div class="list-item selected" style="flex-direction:column;align-items:stretch;gap:4px;">
+                      <div class="row-between">
+                        <strong class="small">ornek-ogrenci-1</strong>
+                        <span class="badge badge-info" style="font-size:9.5px;">İncelemede</span>
+                      </div>
+                      <div class="tiny muted">2026 Güz · 32 / 30 AKTS</div>
+                      <div class="tiny" style="color:var(--err-text);font-weight:700;">✕ 1 kural ihlali (K-02)</div>
+                    </div>
+
+                    <div class="list-item" style="flex-direction:column;align-items:stretch;gap:4px;">
+                      <div class="row-between">
+                        <strong class="small">ornek-ogrenci-2</strong>
+                        <span class="badge badge-warn" style="font-size:9.5px;">Düzeltme istendi</span>
+                      </div>
+                      <div class="tiny muted">2026 Güz · 11 / 30 AKTS</div>
+                      <div class="tiny ok" style="color:var(--ok-text);">✓ Kural ihlali yok</div>
+                    </div>
+
+                    <div class="list-item" style="flex-direction:column;align-items:stretch;gap:4px;opacity:0.8;">
+                      <div class="row-between">
+                        <strong class="small">ornek-ogrenci-3*</strong>
+                        <span class="badge badge-ok" style="font-size:9.5px;">Onaylandı</span>
+                      </div>
+                      <div class="tiny muted">2026 Güz · 27 / 30 AKTS</div>
+                      <div class="tiny soft">* Örnek durum gösterimi</div>
+                    </div>
+                  </div>
+                </aside>
+
+                <!-- Sağ: Seçili plan detayı -->
+                <div class="stack-md">
+                  <!-- Öğrenci özeti + kural denetimi -->
+                  <section class="card">
+                    <div class="card-head">
+                      <div>
+                        <h3 class="card-title">ornek-ogrenci-1 · 2026 Güz Planı</h3>
+                        <div class="tiny soft">Seviye: 2. yarıyıl · Hedef: “Veri ve yapay zekâ alanında ilerlemek”</div>
+                      </div>
+                      <span class="badge badge-info">● İncelemede</span>
+                    </div>
+
+                    <div class="grid-2" style="margin-bottom:12px;">
+                      <div>
+                        <div class="small fw-bold" style="margin-bottom:5px;">Tamamlanan / Kalınan Dersler</div>
+                        <div class="stack-sm">
+                          <div class="list-item ok" style="padding:5px 8px;"><span class="tiny"><strong>ORN101</strong> Programlamaya Giriş</span><span class="badge badge-ok" style="font-size:9px;">Geçti</span></div>
+                          <div class="list-item ok" style="padding:5px 8px;"><span class="tiny"><strong>ORN102</strong> Veri Yapıları</span><span class="badge badge-ok" style="font-size:9px;">Geçti</span></div>
+                          <div class="list-item ok" style="padding:5px 8px;"><span class="tiny"><strong>ORN104</strong> Matematik I</span><span class="badge badge-ok" style="font-size:9px;">Geçti</span></div>
+                          <div class="list-item err" style="padding:5px 8px;"><span class="tiny"><strong>ORN103</strong> Ayrık Matematik</span><span class="badge badge-err" style="font-size:9px;">Kaldı</span></div>
+                        </div>
+                      </div>
+
+                      <div>
+                        <div class="row-between" style="margin-bottom:5px;">
+                          <span class="small fw-bold">Plandaki Dersler (6 ders)</span>
+                          <span class="small fw-bold" style="color:var(--err-text);">32 / 30 AKTS</span>
+                        </div>
+                        <table class="tbl">
+                          <thead><tr><th>Kod</th><th>Ders</th><th>AKTS</th></tr></thead>
+                          <tbody>
+                            <tr><td><span class="course-code">ORN103</span></td><td class="tiny">Ayrık Matematik (tekrar)</td><td class="tiny">5</td></tr>
+                            <tr><td><span class="course-code">ORN201</span></td><td class="tiny">Veri Tabanı Sistemleri</td><td class="tiny">6</td></tr>
+                            <tr><td><span class="course-code">ORN203</span></td><td class="tiny">Web Programlama</td><td class="tiny">5</td></tr>
+                            <tr><td><span class="course-code">ORN204</span></td><td class="tiny">İşletim Sistemleri</td><td class="tiny">6</td></tr>
+                            <tr><td><span class="course-code">ORN205</span></td><td class="tiny">Olasılık ve İstatistik</td><td class="tiny">5</td></tr>
+                            <tr><td><span class="course-code">ORN206</span></td><td class="tiny">Yazılım Mühendisliği</td><td class="tiny">5</td></tr>
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+
+                    <div class="alert alert-err">
+                      <strong>✕ Kural Motoru Engeli (AC-16):</strong> Plan 32 AKTS; bu dönemin sınırı 30 AKTS (<strong>K-02</strong>). İhlal varken plan onaylanamaz — sunucu da onay isteğini reddeder.
+                    </div>
+                  </section>
+
+                  <!-- AI öneri geçmişi (salt okunur) -->
+                  <section class="card">
+                    <div class="card-head">
+                      <h3 class="card-title">Öğrencinin AI Öneri Geçmişi (salt okunur) <span class="ref">FR-08</span></h3>
+                      <span class="badge badge-ai">✦ Yapay zekâ tavsiyesi</span>
+                    </div>
+                    <table class="tbl">
+                      <thead><tr><th>Kod</th><th>Gerekçe &amp; Dayanak</th><th>Model</th><th>Kural</th><th>Öğrenci Kararı</th></tr></thead>
+                      <tbody>
+                        <tr>
+                          <td><span class="course-code">ORN205</span></td>
+                          <td class="tiny">Makine Öğrenmesi ön koşuludur. <span class="spec-tag" style="font-size:9px;">HEDEF</span></td>
+                          <td class="tiny"><code>gemini-3.5-flash-lite</code></td>
+                          <td><span class="badge badge-ok" style="font-size:9.5px;">✓ Uygun</span></td>
+                          <td><span class="badge badge-ok" style="font-size:9.5px;">Kabul edildi</span></td>
+                        </tr>
+                        <tr>
+                          <td><span class="course-code">ORN103</span></td>
+                          <td class="tiny">Algoritma Analizi dersini açar. <span class="spec-tag" style="font-size:9px;">TAMAMLANAN_DERSLER</span></td>
+                          <td class="tiny"><code>gemini-3.5-flash-lite</code></td>
+                          <td><span class="badge badge-ok" style="font-size:9.5px;">✓ Uygun</span></td>
+                          <td><span class="badge badge-ok" style="font-size:9.5px;">Kabul edildi</span></td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </section>
+
+                  <!-- Karar formu + Geçmiş değerlendirmeler -->
+                  <section class="card">
+                    <div class="card-head">
+                      <h3 class="card-title">Değerlendirme Kararı <span class="ref">FR-10</span> <span class="ref">AC-14</span></h3>
+                      <span class="card-sub">Yorum: 1–500 karakter</span>
+                    </div>
+                    <div class="field" style="margin-bottom:8px;">
+                      <label>Danışman yorumu (düzeltme isteğinde zorunlu, onayda isteğe bağlı)</label>
+                      <div class="textarea">AKTS toplamı 32 olduğu için 30 sınırına düşürmen gerekiyor. Örn. bir dersi sonraki döneme bırakabilirsin.</div>
+                      <div class="row-between">
+                        <span class="tiny soft">Düzeltme isterken yorum boş bırakılırsa istek reddedilir (AC-14).</span>
+                        <span class="tiny soft">108 / 500 karakter</span>
+                      </div>
+                    </div>
+
+                    <div class="official-note" style="margin-bottom:10px;">
+                      ℹ Bu onay örnek uygulama içinde geçerlidir, resmî ders kaydı onayı değildir. <span class="ref">R-06</span>
+                    </div>
+
+                    <div class="btn-row" style="justify-content:space-between;">
+                      <span class="tiny" style="color:var(--err-text);font-weight:700;">✕ Kural ihlali nedeniyle “Onayla” kapalı (AC-16)</span>
+                      <div class="btn-row">
+                        <span class="btn btn-warn-outline">▲ Düzeltme iste</span>
+                        <span class="btn btn-disabled">✓ Onayla (ihlalli plan)</span>
+                      </div>
+                    </div>
+
+                    <hr class="divider" style="margin:12px 0 8px;" />
+                    <div class="small fw-bold" style="margin-bottom:6px;">Değerlendirme Geçmişi (silinmez · AC-17)</div>
+                    <div class="list-item" style="padding:6px 10px;">
+                      <div class="tiny"><strong>ornek-danisman-1</strong> · 20.12.2026 — “İlk taslak iyi görünüyor; AKTS sınırını kontrol et.”</div>
+                      <span class="badge badge-warn" style="font-size:9.5px;">Düzeltme istendi</span>
+                    </div>
+                  </section>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MOBİL 360px -->
+      <div class="viewport-col">
+        <div class="viewport-label">
+          <span>Mobil Görünümü — 360 px</span>
+          <span>Öğrenci seçici üstte · Kart tabanlı</span>
+        </div>
+        <div class="mobile-frame">
+          <div class="phone-notch"></div>
+          <div class="mobile-viewport">
+            <div class="m-topbar">
+              <div class="m-brand">
+                <span class="brand-mark" style="width:24px;height:24px;font-size:10px;">DP</span>
+                <span>Danışman</span>
+              </div>
+              <div class="m-role-pill" style="background:var(--primary-soft);color:var(--primary);border-color:var(--primary);">danisman-1</div>
+            </div>
+            <div class="m-synthetic-strip">Yalnızca danışman rolü karar verebilir (AC-15).</div>
+
+            <div class="m-content">
+              <div class="field">
+                <label>İncelenen öğrenci planı</label>
+                <div class="select-box" style="padding:6px 8px;font-size:11.5px;">ornek-ogrenci-1 · İncelemede (1 ihlal) ▾</div>
+              </div>
+
+              <div class="m-card">
+                <div class="row-between" style="margin-bottom:4px;">
+                  <strong class="small">ornek-ogrenci-1</strong>
+                  <span class="badge badge-info" style="font-size:9.5px;">İncelemede</span>
+                </div>
+                <div class="tiny muted">Hedef: “Veri ve yapay zekâ alanında ilerlemek”</div>
+                <div class="tiny muted" style="margin-top:2px;">Toplam: <strong style="color:var(--err-text);">32 / 30 AKTS</strong> · 6 ders</div>
+              </div>
+
+              <div class="alert alert-err" style="font-size:10.5px;padding:7px 9px;">
+                <strong>✕ K-02 (AC-16):</strong> Plan 32 AKTS; sınır 30 AKTS. İhlalli plan onaylanamaz.
+              </div>
+
+              <div class="m-card">
+                <div class="card-head" style="margin-bottom:6px;padding-bottom:5px;">
+                  <h3 class="card-title">Plandaki Dersler (6)</h3>
+                  <span class="tiny soft">Geçmiş: 3✓ 1✕</span>
+                </div>
+                <div class="tiny" style="line-height:1.6;">
+                  <span class="course-code">ORN103</span> Ayrık Mat. (5) · tekrar<br />
+                  <span class="course-code">ORN201</span> Veri Tabanı Sis. (6)<br />
+                  <span class="course-code">ORN203</span> Web Prog. (5) · <span class="course-code">ORN204</span> İşl. Sis. (6)<br />
+                  <span class="course-code">ORN205</span> Olasılık (5) · <span class="course-code">ORN206</span> Yaz. Müh. (5)
+                </div>
+              </div>
+
+              <div class="m-card">
+                <div class="card-head" style="margin-bottom:5px;padding-bottom:5px;">
+                  <h3 class="card-title">AI Öneri Özeti</h3>
+                  <span class="badge badge-ai" style="font-size:9px;">✦ Tavsiye</span>
+                </div>
+                <div class="tiny muted">
+                  • <strong>ORN205</strong> — Kabul edildi (<code>gemini-3.5-flash-lite</code>)<br />
+                  • <strong>ORN103</strong> — Kabul edildi (<code>gemini-3.5-flash-lite</code>)
+                </div>
+              </div>
+
+              <div class="m-card">
+                <div class="field" style="margin-bottom:6px;">
+                  <label>Danışman yorumu (1–500 karakter)</label>
+                  <div class="textarea" style="min-height:48px;font-size:11px;padding:6px 8px;">AKTS toplamını 30 sınırına düşürmelisin.</div>
+                  <div class="tiny soft" style="text-align:right;">41 / 500</div>
+                </div>
+                <div class="tiny soft" style="margin-bottom:7px;">ℹ Bu onay resmî ders kaydı onayı değildir.</div>
+                <div class="m-grid-2">
+                  <span class="btn btn-warn-outline btn-sm btn-full">▲ Düzeltme iste</span>
+                  <span class="btn btn-disabled btn-sm btn-full">✓ Onayla</span>
+                </div>
+              </div>
+            </div>
+
+            <nav class="m-bottom-nav">
+              <div class="m-nav-item"><span class="m-ico">⌂</span>Pano</div>
+              <div class="m-nav-item"><span class="m-ico">☑</span>Ders Seç</div>
+              <div class="m-nav-item"><span class="m-ico">✦</span>AI Öneri</div>
+              <div class="m-nav-item active"><span class="m-ico">✔</span>Danışman</div>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="board-footer">
+      <div class="legend">
+        <span><strong>Onayla:</strong> Yalnızca İncelemede + ihlal yok</span>
+        <span><strong>Düzeltme iste:</strong> Yorum zorunlu (1–500 karakter)</span>
+        <span><strong>Yetki:</strong> Öğrenci rolü 403 alır (AC-15)</span>
+      </div>
+      <div>Eski değerlendirmeler silinmez; onaylı plan değişirse yeniden İncelemede durumuna düşer (AC-17).</div>
+    </footer>
+  </div>
+</body>
+</html>

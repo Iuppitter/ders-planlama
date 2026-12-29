@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <title>Ekran 3 — AI Öneri ve Geçmiş (Masaüstü ve Mobil)</title>
+  <link rel="stylesheet" href="wireframe.css" />
+</head>
+<body>
+  <div class="board">
+    <header class="board-header">
+      <div>
+        <div class="board-kicker">P3-06 · Ekran Taslağı (Wireframe) · 3 / 4</div>
+        <h1 class="board-title">AI Öneri ve Öneri Geçmişi</h1>
+        <p class="board-subtitle">Kapatılamaz tavsiye etiketi, gerekçe ve dayanak türleri, kural motoru elemesi (geçersiz öneri kilitli), kabul/düzenle/ret kararları, hata akışı ve sürüm geçmişi.</p>
+      </div>
+      <div class="board-meta">
+        <div class="tag-row">
+          <span class="spec-tag">FR-06</span>
+          <span class="spec-tag">FR-07</span>
+          <span class="spec-tag">FR-08</span>
+          <span class="spec-tag">FR-09</span>
+          <span class="spec-tag">NFR-04 · NFR-06</span>
+          <span class="spec-tag">AC-04 · AC-05 · AC-06 · AC-07 · AC-13</span>
+        </div>
+        <div class="board-note">Örnek veri: ornek-ogrenci-2 · docs/analiz/04-ai-tasarimi.md &amp; prisma/ornek-veri.ts</div>
+      </div>
+    </header>
+
+    <div class="canvas-row">
+      <!-- MASAÜSTÜ 1280px -->
+      <div class="viewport-col">
+        <div class="viewport-label">
+          <span>Masaüstü Görünümü — 1280 px</span>
+          <span>Sabit tavsiye etiketi · Kural denetimi · Karar geçmişi</span>
+        </div>
+        <div class="desktop-frame">
+          <div class="browser-chrome">
+            <div class="chrome-dots"><i></i><i></i><i></i></div>
+            <div class="chrome-url">http://localhost:3000/ogrenci/2/oneriler</div>
+          </div>
+          <div class="desktop-viewport">
+            <div class="app-topbar">
+              <div class="app-brand">
+                <span class="brand-mark">DP</span>
+                <span>Ders Planlama</span>
+              </div>
+              <nav class="app-nav">
+                <span class="nav-item">Öğrenci Panosu</span>
+                <span class="nav-item">Ders Seçimi &amp; Plan</span>
+                <span class="nav-item active">AI Önerileri</span>
+                <span class="nav-item">Danışman</span>
+              </nav>
+              <div class="role-switch">
+                <label>Örnek kullanıcı:</label>
+                <div class="role-select">ornek-ogrenci-2 (Öğrenci) ▾</div>
+              </div>
+            </div>
+            <div class="synthetic-strip">
+              <span><strong>Gönderilen 4 bilgi:</strong> hedef, tamamlanan dersler, alınabilecek dersler, plan kısıtları (takma ad ve notlar gönderilmez).</span>
+              <span>Çağrı sınırı: yalnızca düğmeye basınca · günde en fazla 50</span>
+            </div>
+
+            <div class="d-content">
+              <div class="page-head">
+                <div>
+                  <h2>AI Ders Önerileri</h2>
+                  <p>Hedef: “Web geliştirici olmak” · Plan: 2026 Güz (11 / 30 AKTS, kalan 19 AKTS)</p>
+                </div>
+                <div class="btn-row">
+                  <span class="btn">← Plana dön</span>
+                  <span class="btn btn-primary">✦ Yeni öneri al</span>
+                </div>
+              </div>
+
+              <!-- Servis hata durumu örneği (AC-06 / FR-09) -->
+              <div class="alert alert-warn" style="margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;gap:12px;">
+                <div>
+                  <strong>⚠ Servis hata durumu örneği (AC-06 · FR-09):</strong> Öneri servisine şu anda ulaşılamıyor. Planınız değişmedi; elle kurmaya devam edebilirsiniz.
+                </div>
+                <span class="btn btn-sm">Elle planlamaya dön</span>
+              </div>
+
+              <!-- Sabit kapatılamaz tavsiye etiketi -->
+              <div class="alert alert-ai" style="margin-bottom:16px;">
+                <strong>✦ Yapay zekâ tavsiyesi.</strong> Resmî akademik danışmanlık kararının yerine geçmez. Son kararı siz verirsiniz.
+                <span class="tiny" style="margin-left:8px;opacity:0.85;">(Sabit metin · kapatılamaz · AI tarafından üretilmez — R-06)</span>
+              </div>
+
+              <div class="grid-plan">
+                <!-- Sol: Son öneri kartları -->
+                <section class="stack-md">
+                  <div class="card">
+                    <div class="card-head">
+                      <div>
+                        <h3 class="card-title">Son Öneri Özeti <span class="ref">AC-04</span></h3>
+                        <div class="tiny soft">Model: <code>ornek-kayit</code> · İstem: <code>ornek</code> · 27 Aralık 2026</div>
+                      </div>
+                      <span class="badge badge-ai">✦ Tavsiye</span>
+                    </div>
+                    <p style="margin:0 0 8px;font-size:12.5px;"><strong>Özet:</strong> Web hedefi için uygulama derslerine öncelik verildi.</p>
+                    <div class="alert alert-info" style="font-size:11.5px;padding:7px 10px;">
+                      <strong>Uyarı:</strong> Ders saatleri bilinmediği için çakışma denetlenmedi.
+                    </div>
+                  </div>
+
+                  <!-- Geçerli öneri kartı -->
+                  <article class="rec-card">
+                    <div class="rec-banner">✦ Yapay zekâ tavsiyesi · Son karar öğrencinindir.</div>
+                    <div class="row-between">
+                      <div>
+                        <span class="course-code" style="font-size:13px;">ORN206</span>
+                        <strong style="margin-left:4px;font-size:13.5px;">Yazılım Mühendisliği</strong>
+                        <span class="tiny muted">· 5 AKTS</span>
+                      </div>
+                      <span class="badge badge-ok">✓ Kural motorundan geçti</span>
+                    </div>
+                    <div class="small">
+                      <strong>Gerekçe:</strong> Web projelerini ekip içinde geliştirme hedefini destekler.
+                    </div>
+                    <div class="btn-row">
+                      <span class="tiny soft fw-bold">Dayanaklar <span class="ref">NFR-06</span>:</span>
+                      <span class="spec-tag">HEDEF</span>
+                      <span class="spec-tag">TAMAMLANAN_DERSLER</span>
+                    </div>
+                    <hr class="divider" style="margin:4px 0;" />
+                    <div class="row-between wrap">
+                      <span class="tiny soft">Karar durumu: <strong>Bekliyor</strong> <span class="ref">AC-13</span></span>
+                      <div class="btn-row">
+                        <span class="btn btn-ok btn-sm">✓ Kabul et ve plana ekle</span>
+                        <span class="btn btn-sm">✎ Düzenle (başka ders seç)</span>
+                        <span class="btn btn-danger-outline btn-sm">✕ Reddet</span>
+                      </div>
+                    </div>
+                  </article>
+
+                  <!-- Geçersiz öneri kartı (AC-05) -->
+                  <article class="rec-card invalid">
+                    <div class="rec-banner">✦ Yapay zekâ tavsiyesi · Kural denetimi uygulandı.</div>
+                    <div class="row-between">
+                      <div>
+                        <span class="course-code" style="font-size:13px;color:var(--err-text);">ORN999</span>
+                        <strong style="margin-left:4px;font-size:13px;color:var(--err-text);">Katalogda bulunamadı</strong>
+                      </div>
+                      <span class="badge badge-err">✕ Kurallara uymuyor</span>
+                    </div>
+                    <div class="small">
+                      <strong>Gerekçe:</strong> Web hedefiyle ilgili görünüyor.
+                    </div>
+                    <div class="alert alert-err" style="padding:7px 10px;font-size:11.5px;">
+                      <strong>✕ K-04 (AC-05):</strong> ORN999 ders kataloğunda yok. Ön koşulu eksik öneriler (ör. ORN202 · K-01) de aynı şekilde kilitlenir.
+                    </div>
+                    <div class="btn-row">
+                      <span class="tiny soft fw-bold">Dayanaklar:</span>
+                      <span class="spec-tag">HEDEF</span>
+                    </div>
+                    <hr class="divider" style="margin:4px 0;" />
+                    <div class="row-between wrap">
+                      <span class="tiny fw-bold" style="color:var(--err-text);">Plana eklenemez (NFR-04)</span>
+                      <div class="btn-row">
+                        <span class="btn btn-disabled btn-sm">Plana ekle (kapalı)</span>
+                        <span class="btn btn-danger-outline btn-sm">✕ Reddet</span>
+                      </div>
+                    </div>
+                  </article>
+                </section>
+
+                <!-- Sağ: Öneri geçmişi -->
+                <section class="card">
+                  <div class="card-head">
+                    <h3 class="card-title">Öneri Geçmişi <span class="ref">FR-08</span> <span class="ref">AC-07</span></h3>
+                    <span class="card-sub">En yeni üstte</span>
+                  </div>
+                  <div class="stack-sm">
+                    <div class="list-item" style="flex-direction:column;align-items:stretch;gap:4px;">
+                      <div class="row-between">
+                        <span class="course-code">ORN206</span>
+                        <span class="badge badge-neutral" style="font-size:10px;">● Bekliyor</span>
+                      </div>
+                      <div class="tiny">“Web projelerini ekip içinde geliştirme hedefini destekler.”</div>
+                      <div class="tiny soft">Model: <code>ornek-kayit</code> · İstem: <code>ornek</code> · 27.12.2026</div>
+                    </div>
+
+                    <div class="list-item err" style="flex-direction:column;align-items:stretch;gap:4px;">
+                      <div class="row-between">
+                        <span class="course-code" style="color:var(--err-text);">ORN999</span>
+                        <span class="badge badge-err" style="font-size:10px;">✕ K-04 · Engellendi</span>
+                      </div>
+                      <div class="tiny">“Web hedefiyle ilgili görünüyor.” — Katalogda yok.</div>
+                      <div class="tiny soft">Model: <code>ornek-kayit</code> · Karar: <strong>Bekliyor</strong></div>
+                    </div>
+
+                    <div class="list-item ok" style="flex-direction:column;align-items:stretch;gap:4px;">
+                      <div class="row-between">
+                        <span class="course-code">ORN203</span>
+                        <span class="badge badge-ok" style="font-size:10px;">✓ Kabul edildi</span>
+                      </div>
+                      <div class="tiny">“Web geliştirme hedefine doğrudan katkı sağlar.”</div>
+                      <div class="tiny soft">Model: <code>gemini-3.5-flash-lite</code> · 20.12.2026 · Plana eklendi</div>
+                    </div>
+
+                    <div class="list-item" style="flex-direction:column;align-items:stretch;gap:4px;">
+                      <div class="row-between">
+                        <span class="course-code">ORN207 → ORN201</span>
+                        <span class="badge badge-info" style="font-size:10px;">✎ Düzenlendi</span>
+                      </div>
+                      <div class="tiny">Öneri yerine <strong>ORN201 Veri Tabanı Sistemleri</strong> seçilip eklendi.</div>
+                      <div class="tiny soft">Model: <code>gemini-3.5-flash-lite</code> · 19.12.2026</div>
+                    </div>
+
+                    <div class="list-item" style="flex-direction:column;align-items:stretch;gap:4px;">
+                      <div class="row-between">
+                        <span class="course-code">ORN204</span>
+                        <span class="badge badge-neutral" style="font-size:10px;">✕ Reddedildi</span>
+                      </div>
+                      <div class="tiny">Öğrenci tarafından reddedildi; plana eklenmedi.</div>
+                      <div class="tiny soft">Model: <code>gemini-3.5-flash-lite</code> · 19.12.2026</div>
+                    </div>
+                  </div>
+                  <div class="tiny soft" style="margin-top:10px;">
+                    Saklanmayanlar: istemin tam metni, ham model yanıtı, API anahtarı (04-ai-tasarimi.md).
+                  </div>
+                </section>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MOBİL 360px -->
+      <div class="viewport-col">
+        <div class="viewport-label">
+          <span>Mobil Görünümü — 360 px</span>
+          <span>Tavsiye etiketi üstte · Tek sütun kartlar</span>
+        </div>
+        <div class="mobile-frame">
+          <div class="phone-notch"></div>
+          <div class="mobile-viewport">
+            <div class="m-topbar">
+              <div class="m-brand">
+                <span class="brand-mark" style="width:24px;height:24px;font-size:10px;">DP</span>
+                <span>AI Önerileri</span>
+              </div>
+              <div class="m-role-pill">ogrenci-2 ▾</div>
+            </div>
+            <div class="m-synthetic-strip">Sentetik veri · API anahtarı sunucuda kalır.</div>
+
+            <div class="m-content">
+              <span class="btn btn-primary btn-full btn-sm">✦ Yeni öneri al</span>
+
+              <div class="alert alert-ai" style="font-size:10.5px;padding:7px 9px;">
+                <strong>✦ Yapay zekâ tavsiyesi.</strong> Resmî akademik danışmanlık kararının yerine geçmez. Son kararı siz verirsiniz.
+              </div>
+
+              <div class="m-card">
+                <div class="row-between" style="margin-bottom:5px;">
+                  <div>
+                    <span class="course-code">ORN206</span>
+                    <div class="small fw-bold">Yazılım Mühendisliği · 5 AKTS</div>
+                  </div>
+                  <span class="badge badge-ok" style="font-size:9.5px;">✓ Uygun</span>
+                </div>
+                <div class="tiny muted" style="margin-bottom:6px;">“Web projelerini ekip içinde geliştirme hedefini destekler.”</div>
+                <div class="tag-row" style="justify-content:flex-start;margin-bottom:8px;">
+                  <span class="spec-tag" style="font-size:9.5px;">HEDEF</span>
+                  <span class="spec-tag" style="font-size:9.5px;">TAMAMLANAN_DERSLER</span>
+                </div>
+                <div class="stack-sm">
+                  <span class="btn btn-ok btn-sm btn-full">✓ Kabul et (plana ekle)</span>
+                  <div class="m-grid-2">
+                    <span class="btn btn-sm">✎ Düzenle</span>
+                    <span class="btn btn-danger-outline btn-sm">✕ Reddet</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="m-card" style="border-color:#dc2626;background:#fffafa;">
+                <div class="row-between" style="margin-bottom:4px;">
+                  <span class="course-code" style="color:var(--err-text);">ORN999</span>
+                  <span class="badge badge-err" style="font-size:9.5px;">✕ Kurallara uymuyor</span>
+                </div>
+                <div class="tiny" style="color:var(--err-text);margin-bottom:7px;">
+                  <strong>K-04:</strong> ORN999 ders kataloğunda yok. Plana eklenemez.
+                </div>
+                <div class="m-grid-2">
+                  <span class="btn btn-disabled btn-sm">Ekle (kapalı)</span>
+                  <span class="btn btn-danger-outline btn-sm">✕ Reddet</span>
+                </div>
+              </div>
+
+              <div class="alert alert-warn" style="font-size:10.5px;padding:7px 9px;">
+                <strong>Hata örneği (AC-06):</strong> Öneri servisine ulaşılamıyor. Elle planlamaya devam edebilirsiniz.
+              </div>
+
+              <div class="m-card">
+                <div class="card-head" style="margin-bottom:6px;padding-bottom:5px;">
+                  <h3 class="card-title">Geçmiş (AC-07)</h3>
+                  <span class="tiny soft">Model · Karar</span>
+                </div>
+                <div class="stack-sm">
+                  <div class="list-item ok" style="padding:6px 8px;">
+                    <div class="tiny"><strong>ORN203</strong> · <code>gemini-3.5-flash-lite</code></div>
+                    <span class="badge badge-ok" style="font-size:9px;">Kabul</span>
+                  </div>
+                  <div class="list-item" style="padding:6px 8px;">
+                    <div class="tiny"><strong>ORN207→201</strong> · <code>gemini-3.5-flash-lite</code></div>
+                    <span class="badge badge-info" style="font-size:9px;">Düzenlendi</span>
+                  </div>
+                  <div class="list-item" style="padding:6px 8px;">
+                    <div class="tiny"><strong>ORN204</strong> · <code>gemini-3.5-flash-lite</code></div>
+                    <span class="badge badge-neutral" style="font-size:9px;">Red</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <nav class="m-bottom-nav">
+              <div class="m-nav-item"><span class="m-ico">⌂</span>Pano</div>
+              <div class="m-nav-item"><span class="m-ico">☑</span>Ders Seç</div>
+              <div class="m-nav-item active"><span class="m-ico">✦</span>AI Öneri</div>
+              <div class="m-nav-item"><span class="m-ico">✔</span>Danışman</div>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="board-footer">
+      <div class="legend">
+        <span><span class="badge badge-ai">✦</span> Kapatılamaz tavsiye etiketi</span>
+        <span><span class="badge badge-err">✕</span> Kural ihlali → ekleme kilitli</span>
+        <span><span class="spec-tag">DAYANAK</span> Açıklanabilirlik (NFR-06)</span>
+      </div>
+      <div>Karar API’si plana eklemeden önce kuralları sunucuda yeniden çalıştırır; ihlalli öneri hiçbir zaman eklenemez (NFR-04).</div>
+    </footer>
+  </div>
+</body>
+</html>

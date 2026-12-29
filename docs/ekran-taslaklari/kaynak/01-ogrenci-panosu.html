@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <title>Ekran 1 — Öğrenci Panosu (Masaüstü ve Mobil)</title>
+  <link rel="stylesheet" href="wireframe.css" />
+</head>
+<body>
+  <div class="board">
+    <header class="board-header">
+      <div>
+        <div class="board-kicker">P3-06 · Ekran Taslağı (Wireframe) · 1 / 4</div>
+        <h1 class="board-title">Öğrenci Panosu</h1>
+        <p class="board-subtitle">Profil (takma ad, hedef, seviye), tamamlanan/planlanan ders listeleri, aktif dönem planı özeti ve son danışman değerlendirmesi.</p>
+      </div>
+      <div class="board-meta">
+        <div class="tag-row">
+          <span class="spec-tag">FR-01</span>
+          <span class="spec-tag">FR-03</span>
+          <span class="spec-tag">FR-04</span>
+          <span class="spec-tag">FR-10</span>
+          <span class="spec-tag">NFR-01</span>
+          <span class="spec-tag">AC-09 · AC-11 · AC-14</span>
+        </div>
+        <div class="board-note">Sentetik veri: ornek-ogrenci-2 (docs/analiz/03-ornek-kurallar.md &amp; prisma/ornek-veri.ts)</div>
+      </div>
+    </header>
+
+    <div class="canvas-row">
+      <!-- MASAÜSTÜ 1280px -->
+      <div class="viewport-col">
+        <div class="viewport-label">
+          <span>Masaüstü Görünümü — 1280 px</span>
+          <span>Yatay kaydırma yok · İki sütunlu yerleşim · Görünür form etiketleri</span>
+        </div>
+        <div class="desktop-frame">
+          <div class="browser-chrome">
+            <div class="chrome-dots"><i></i><i></i><i></i></div>
+            <div class="chrome-url">http://localhost:3000/ogrenci/2</div>
+          </div>
+          <div class="desktop-viewport">
+            <div class="app-topbar">
+              <div class="app-brand">
+                <span class="brand-mark">DP</span>
+                <span>Ders Planlama</span>
+              </div>
+              <nav class="app-nav">
+                <span class="nav-item active">Öğrenci Panosu</span>
+                <span class="nav-item">Ders Seçimi &amp; Plan</span>
+                <span class="nav-item">AI Önerileri</span>
+                <span class="nav-item">Danışman</span>
+              </nav>
+              <div class="role-switch">
+                <label>Örnek kullanıcı:</label>
+                <div class="role-select">ornek-ogrenci-2 (Öğrenci) ▾</div>
+              </div>
+            </div>
+            <div class="synthetic-strip">
+              <span><strong>Not:</strong> Bütün dersler, kurallar ve kullanıcılar varsayımsaldır (NFR-03). Parolasız örnek kullanıcı seçimi (V-02).</span>
+              <span>Aktif dönem: <strong>2026 Güz</strong> · AKTS sınırı: <strong>30</strong></span>
+            </div>
+
+            <div class="d-content">
+              <div class="page-head">
+                <div>
+                  <h2>Hoş geldin, ornek-ogrenci-2</h2>
+                  <p>Hedefini güncelleyebilir, tamamladığın ve planladığın dersleri ayrı listelerde görebilirsin.</p>
+                </div>
+                <div class="btn-row">
+                  <span class="btn">AI önerisi al</span>
+                  <span class="btn btn-primary">Ders seç / Planı düzenle</span>
+                </div>
+              </div>
+
+              <!-- Özet KPI kartları -->
+              <div class="grid-4">
+                <div class="kpi">
+                  <div class="kpi-label">Plan Durumu <span class="ref">FR-10</span></div>
+                  <div class="kpi-val" style="font-size:15px; margin-top:4px;"><span class="badge badge-warn">▲ Düzeltme istendi</span></div>
+                  <div class="kpi-foot">2026 Güz dönemi planı</div>
+                </div>
+                <div class="kpi">
+                  <div class="kpi-label">Planlanan AKTS <span class="ref">K-02</span></div>
+                  <div class="kpi-val">11 / 30</div>
+                  <div class="kpi-foot">Kalan boşluk: 19 AKTS</div>
+                </div>
+                <div class="kpi">
+                  <div class="kpi-label">Tamamlanan Ders <span class="ref">AC-11</span></div>
+                  <div class="kpi-val">3 ders</div>
+                  <div class="kpi-foot">Toplam 17 AKTS geçildi</div>
+                </div>
+                <div class="kpi">
+                  <div class="kpi-label">Planlanan Ders <span class="ref">AC-11</span></div>
+                  <div class="kpi-val">2 ders</div>
+                  <div class="kpi-foot">Kural ihlali: 0</div>
+                </div>
+              </div>
+
+              <div class="grid-2-uneven">
+                <!-- Sol: Profil formu + Danışman kararı -->
+                <div class="stack-lg">
+                  <section class="card">
+                    <div class="card-head">
+                      <h3 class="card-title">Öğrenci Profili ve Hedef <span class="ref">FR-01</span> <span class="ref">AC-09</span></h3>
+                      <span class="card-sub">Görünür etiketli form</span>
+                    </div>
+                    <div class="stack-md">
+                      <div class="grid-2">
+                        <div class="field">
+                          <label>Takma ad (zorunlu)</label>
+                          <div class="input">ornek-ogrenci-2</div>
+                        </div>
+                        <div class="field">
+                          <label>Seviye / Yarıyıl (1–8)</label>
+                          <div class="select-box">2. yarıyıl ▾</div>
+                        </div>
+                      </div>
+                      <div class="field">
+                        <label>Akademik hedef (1–300 karakter, zorunlu)</label>
+                        <div class="textarea">Web geliştirici olmak</div>
+                        <div class="field-hint">⚠ Adınızı, numaranızı veya başka kişisel bilgileri yazmayın. Bu metin AI önerisi istendiğinde Google’a gönderilir.</div>
+                      </div>
+                      <div class="field-error">✕ Boş hedef doğrulama örneği (AC-09): “Hedef 1 ile 300 karakter arasında olmalıdır.” — kaydetme engellenir.</div>
+                      <div class="btn-row" style="justify-content: space-between;">
+                        <span class="tiny soft">Son kayıt: 2026-12-27</span>
+                        <span class="btn btn-primary">Profili kaydet</span>
+                      </div>
+                    </div>
+                  </section>
+
+                  <section class="card">
+                    <div class="card-head">
+                      <h3 class="card-title">Son Danışman Değerlendirmesi <span class="ref">FR-10</span> <span class="ref">AC-14</span></h3>
+                      <span class="badge badge-warn">▲ Düzeltme istendi</span>
+                    </div>
+                    <div class="alert alert-warn" style="margin-bottom:10px;">
+                      <strong>ornek-danisman-1</strong> · 27 Aralık 2026<br />
+                      “Hedefin için Yazılım Mühendisliği dersini de düşün.”
+                    </div>
+                    <div class="official-note" style="margin-bottom:10px;">
+                      ℹ Bu onay örnek uygulama içinde geçerlidir, resmî ders kaydı onayı değildir. <span class="ref">R-06</span>
+                    </div>
+                    <div class="btn-row">
+                      <span class="btn btn-primary">Planı güncelle</span>
+                      <span class="btn">Yeniden incelemeye gönder</span>
+                    </div>
+                  </section>
+                </div>
+
+                <!-- Sağ: Tamamlanan ve Planlanan dersler ayrı listelerde -->
+                <div class="stack-lg">
+                  <section class="card">
+                    <div class="card-head">
+                      <h3 class="card-title">Tamamlanan Dersler (3) <span class="ref">FR-03</span> <span class="ref">AC-11</span></h3>
+                      <span class="badge badge-ok">✓ Geçildi</span>
+                    </div>
+                    <table class="tbl">
+                      <thead>
+                        <tr><th>Kod</th><th>Ders Adı</th><th>Dönem</th><th>AKTS</th></tr>
+                      </thead>
+                      <tbody>
+                        <tr><td><span class="course-code">ORN101</span></td><td>Programlamaya Giriş</td><td>2025 Güz</td><td>6</td></tr>
+                        <tr><td><span class="course-code">ORN103</span></td><td>Ayrık Matematik</td><td>2025 Güz</td><td>5</td></tr>
+                        <tr><td><span class="course-code">ORN102</span></td><td>Veri Yapıları</td><td>2025 Bahar</td><td>6</td></tr>
+                      </tbody>
+                    </table>
+                  </section>
+
+                  <section class="card">
+                    <div class="card-head">
+                      <h3 class="card-title">Planlanan Dersler — 2026 Güz (2) <span class="ref">FR-03</span> <span class="ref">AC-11</span></h3>
+                      <span class="badge badge-ok">✓ Kural ihlali yok</span>
+                    </div>
+                    <table class="tbl">
+                      <thead>
+                        <tr><th>Kod</th><th>Ders Adı</th><th>AKTS</th><th>Kural</th></tr>
+                      </thead>
+                      <tbody>
+                        <tr><td><span class="course-code">ORN201</span></td><td>Veri Tabanı Sistemleri</td><td>6</td><td><span class="badge badge-ok">✓ Uygun</span></td></tr>
+                        <tr><td><span class="course-code">ORN203</span></td><td>Web Programlama</td><td>5</td><td><span class="badge badge-ok">✓ Uygun</span></td></tr>
+                      </tbody>
+                    </table>
+                    <div class="row-between" style="margin-top:10px; padding-top:8px; border-top:1px solid #e2e8f0;">
+                      <span class="small muted">Toplam: <strong>11 / 30 AKTS</strong></span>
+                      <span class="btn btn-sm">Planı düzenle →</span>
+                    </div>
+                    <div class="tiny soft" style="margin-top:8px;">
+                      Not: Onaylı bir plandan ders çıkarılırsa durum otomatik olarak <strong>İncelemede</strong> olur (AC-17).
+                    </div>
+                  </section>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MOBİL 360px -->
+      <div class="viewport-col">
+        <div class="viewport-label">
+          <span>Mobil Görünümü — 360 px</span>
+          <span>Tek sütun · Yatay kaydırma yok</span>
+        </div>
+        <div class="mobile-frame">
+          <div class="phone-notch"></div>
+          <div class="mobile-viewport">
+            <div class="m-topbar">
+              <div class="m-brand">
+                <span class="brand-mark" style="width:24px;height:24px;font-size:10px;">DP</span>
+                <span>Ders Planlama</span>
+              </div>
+              <div class="m-role-pill">ogrenci-2 ▾</div>
+            </div>
+            <div class="m-synthetic-strip">Sentetik veri · Resmî akademik karar değildir.</div>
+
+            <div class="m-content">
+              <div class="m-page-head">
+                <h2>Öğrenci Panosu</h2>
+                <p>ornek-ogrenci-2 · 2026 Güz</p>
+              </div>
+
+              <div class="m-grid-2">
+                <div class="kpi" style="padding:9px 10px;">
+                  <div class="kpi-label">Plan Durumu</div>
+                  <div style="margin-top:2px;"><span class="badge badge-warn" style="font-size:10px;">▲ Düzeltme istendi</span></div>
+                </div>
+                <div class="kpi" style="padding:9px 10px;">
+                  <div class="kpi-label">AKTS Toplamı</div>
+                  <div class="kpi-val" style="font-size:16px;">11 / 30</div>
+                </div>
+              </div>
+
+              <div class="m-card">
+                <div class="card-head" style="margin-bottom:7px;padding-bottom:6px;">
+                  <h3 class="card-title">Danışman Yorumu</h3>
+                  <span class="ref">AC-14</span>
+                </div>
+                <div class="alert alert-warn" style="font-size:11px;padding:7px 9px;">
+                  <strong>ornek-danisman-1:</strong> “Hedefin için Yazılım Mühendisliği dersini de düşün.”
+                </div>
+                <div class="tiny soft" style="margin-top:6px;">ℹ Resmî ders kaydı onayı değildir.</div>
+              </div>
+
+              <div class="m-card">
+                <div class="card-head" style="margin-bottom:7px;padding-bottom:6px;">
+                  <h3 class="card-title">Profil ve Hedef</h3>
+                  <span class="ref">FR-01</span>
+                </div>
+                <div class="stack-sm">
+                  <div class="field">
+                    <label>Takma ad</label>
+                    <div class="input" style="padding:5px 8px;font-size:11.5px;">ornek-ogrenci-2</div>
+                  </div>
+                  <div class="field">
+                    <label>Seviye / Yarıyıl</label>
+                    <div class="select-box" style="padding:5px 8px;font-size:11.5px;">2. yarıyıl ▾</div>
+                  </div>
+                  <div class="field">
+                    <label>Hedef (1–300 karakter)</label>
+                    <div class="textarea" style="min-height:42px;padding:5px 8px;font-size:11.5px;">Web geliştirici olmak</div>
+                    <div class="field-hint" style="font-size:9.5px;">⚠ Kişisel bilgi (ad, numara) yazmayın.</div>
+                  </div>
+                  <span class="btn btn-primary btn-full btn-sm">Profili kaydet</span>
+                </div>
+              </div>
+
+              <div class="m-card">
+                <div class="card-head" style="margin-bottom:7px;padding-bottom:6px;">
+                  <h3 class="card-title">Tamamlanan Dersler (3)</h3>
+                  <span class="badge badge-ok" style="font-size:9.5px;">✓ Geçildi</span>
+                </div>
+                <div class="stack-sm">
+                  <div class="list-item ok" style="padding:6px 8px;"><div><span class="course-code">ORN101</span> <span class="tiny">Programlamaya Giriş</span></div><span class="tiny fw-bold">6 AKTS</span></div>
+                  <div class="list-item ok" style="padding:6px 8px;"><div><span class="course-code">ORN103</span> <span class="tiny">Ayrık Matematik</span></div><span class="tiny fw-bold">5 AKTS</span></div>
+                  <div class="list-item ok" style="padding:6px 8px;"><div><span class="course-code">ORN102</span> <span class="tiny">Veri Yapıları</span></div><span class="tiny fw-bold">6 AKTS</span></div>
+                </div>
+              </div>
+
+              <div class="m-card">
+                <div class="card-head" style="margin-bottom:7px;padding-bottom:6px;">
+                  <h3 class="card-title">Planlanan Dersler (2)</h3>
+                  <span class="ref">AC-11</span>
+                </div>
+                <div class="stack-sm">
+                  <div class="list-item" style="padding:6px 8px;"><div><span class="course-code">ORN201</span> <span class="tiny">Veri Tabanı Sistemleri</span></div><span class="tiny fw-bold">6 AKTS</span></div>
+                  <div class="list-item" style="padding:6px 8px;"><div><span class="course-code">ORN203</span> <span class="tiny">Web Programlama</span></div><span class="tiny fw-bold">5 AKTS</span></div>
+                </div>
+                <div class="m-grid-2" style="margin-top:8px;">
+                  <span class="btn btn-sm">AI önerisi</span>
+                  <span class="btn btn-primary btn-sm">Ders seç</span>
+                </div>
+              </div>
+            </div>
+
+            <nav class="m-bottom-nav">
+              <div class="m-nav-item active"><span class="m-ico">⌂</span>Pano</div>
+              <div class="m-nav-item"><span class="m-ico">☑</span>Ders Seç</div>
+              <div class="m-nav-item"><span class="m-ico">✦</span>AI Öneri</div>
+              <div class="m-nav-item"><span class="m-ico">✔</span>Danışman</div>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="board-footer">
+      <div class="legend">
+        <span><span class="badge badge-ok">✓</span> Uygun / Geçildi</span>
+        <span><span class="badge badge-warn">▲</span> Düzeltme istendi / Uyarı</span>
+        <span><span class="badge badge-err">✕</span> Doğrulama / Kural hatası</span>
+        <span><span class="ref">AC-xx</span> İlgili kabul kriteri</span>
+      </div>
+      <div><strong>Durum geçişleri:</strong> Taslak → İncelemede → Onaylandı / Düzeltme istendi (onaylı plan değişirse yeniden İncelemede)</div>
+    </footer>
+  </div>
+</body>
+</html>
