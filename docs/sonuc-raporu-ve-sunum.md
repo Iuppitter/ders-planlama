@@ -56,9 +56,9 @@ Proje planı ve mahremiyet ilkesi gereği (`R-03`, `R-05`) otomatik değerlendir
 
 ## 3. Teknik doğrulama ve test özeti
 
-29 Aralık 2026 tarihli yerel doğrulama kayıtları:
+29 Aralık 2026 tarihli yerel doğrulama kayıtları (test sayısı 30 Aralık'ta güncellendi):
 
-- **Otomatik testler (`npm test`):** 10 test dosyası / **133 test geçti** (kural motoru, test verisi, plan denetimi, veri tabanı kısıtları, API, öneri servisi, öneri kararı, öneri geçmişi, danışman değerlendirmesi ve `ai-degerlendirme`).
+- **Otomatik testler (`npm test`):** 12 test dosyası / **138 test geçti** (kural motoru, test verisi, plan denetimi, veri tabanı kısıtları, API, öneri servisi, öneri kararı, öneri geçmişi, danışman değerlendirmesi, `ai-degerlendirme`, `kabul-testleri` ve `guvenlik-gizlilik`).
 - **Kod kalitesi:** `npm run lint` → başarılı (`exit 0`), `npm run typecheck` → başarılı (`exit 0`), `npm run build` → başarılı (`Next.js 16.5.3 Turbopack`).
 - **Temiz kurulum doğrulaması (`AC-08`):** Sıfır SQLite veri tabanında `prisma migrate deploy` ve ardışık iki `prisma db seed` çalıştırması doğrulandı; `/`, `/ders-secimi`, `/oneriler`, `/danisman` ekranları ve `/api/ogrenciler` (2), `/api/dersler` (12), `/api/donemler` (3), `/api/planlar` (1) uç noktaları HTTP `200` döndü. Anahtar boşken `POST /api/planlar/{id}/oneriler` → `503 KAPALI` döndü.
 - **Gizli anahtar taraması:** `src/`, `docs/`, `prisma/`, `tests/` altında `NEXT_PUBLIC_*KEY/SECRET/TOKEN` veya anahtar örüntüsü bulunmadı. PR'larda Gitleaks taraması `.github/workflows/ci.yml` ile otomatik çalışır.
@@ -76,7 +76,7 @@ Roller [proje planındaki](proje-plani.md#kod-işlerinin-rollere-dağılımı) s
 | :---: | :---: | --- | --- | --- | --- |
 | 1 | ~2 dk | Problem, MVP kapsamı, mimari ve AI/güvenlik tasarımı | **Lider** | `[Üye adı]` | Next.js + Prisma + SQLite mimarisi, [veri modeli](veri-modeli.md), [AI tasarımı](analiz/04-ai-tasarimi.md), anahtar gizliliği (`R-01`), günlük 50 çağrı sınırı |
 | 2 | ~2 dk | Gereksinimler, kurallar ve iş akışı | **Analist** | `[Üye adı]` | [Senaryolar](analiz/01-senaryolar.md), [gereksinimler](analiz/02-gereksinimler.md), `K-01`–`K-04` kural motoru (AI'dan bağımsız), plan durum geçişleri ve danışman değerlendirme kuralları |
-| 3 | ~2 dk | Test stratejisi, AI değerlendirme bulguları ve riskler | **Test/Kalite** | `[Üye adı]` | 133 otomatik test, `.github/workflows/ci.yml` (lint, typecheck, test, build, Gitleaks), [V-01–V-06 bulguları](test/ai-degerlendirme-vakalari.md) (4,96/5), [risk kaydı](risk-kaydi.md) |
+| 3 | ~2 dk | Test stratejisi, AI değerlendirme bulguları ve riskler | **Test/Kalite** | `[Üye adı]` | 138 otomatik test, `.github/workflows/ci.yml` (lint, typecheck, test, build, Gitleaks), [V-01–V-06 bulguları](test/ai-degerlendirme-vakalari.md) (4,96/5), [risk kaydı](risk-kaydi.md) |
 | 4 | ~3 dk | Canlı ürün demosu, kullanıcı kılavuzu ve kapanış | **Dokümantasyon/Sunum** | `[Üye adı]` | [README](../README.md) ve [kullanıcı kılavuzu](kullanici-kilavuzu.md) ile 4 ekranın canlı demosu (masaüstü + mobil 360 px görünüm), bilinen sınırlar ve soru-cevap |
 
 Toplam hedef süre: **~9 dakika + soru-cevap**.
