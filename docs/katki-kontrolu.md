@@ -1,6 +1,6 @@
 # Katkı kontrolü
 
-İş: P3-23. 29 Aralık 2026'da GitHub kayıtlarından çıkarıldı; `main` dalındaki son commit [`900789d`](https://github.com/Iuppitter/ders-planlama/commit/900789d).
+İş: P3-23. 30 Aralık 2026'da GitHub kayıtlarından çıkarıldı; `main` dalındaki son commit [`8ee370f`](https://github.com/Iuppitter/ders-planlama/commit/8ee370f).
 
 Kişiler burada GitHub hesabı ve rolle yazılır. Commit sayısına birleştirme commit'leri ve deponun ilk commit'i katılmaz. İşi kapatan hesap, o işi yapan üye sayılmıştır.
 
@@ -8,17 +8,18 @@ Kişiler burada GitHub hesabı ve rolle yazılır. Commit sayısına birleştirm
 
 | Rol | GitHub hesabı | Bitirdiği iş | Açık işi | Commit | PR | Somut teknik katkı |
 | --- | --- | --- | --- | --- | --- | --- |
-| Lider | [Iuppitter](https://github.com/Iuppitter) | 10 | 3 | [11](https://github.com/Iuppitter/ders-planlama/commits/main/?author=Iuppitter) | 10 | Proje iskeleti, veri tabanı şeması, kural motoru, AI öneri servisi |
+| Lider | [Iuppitter](https://github.com/Iuppitter) | 12 | 1 | [11](https://github.com/Iuppitter/ders-planlama/commits/main/?author=Iuppitter) | 12 | Proje iskeleti, veri tabanı şeması, kural motoru, AI öneri servisi |
 | Analist | [alitekce2005](https://github.com/alitekce2005) | 3 | 0 | [5](https://github.com/Iuppitter/ders-planlama/commits/main/?author=alitekce2005) | 5 | Danışman değerlendirmesi, öneri geçmişi ve öneri kararı API'leri |
 | Test/Kalite | [fatih-software](https://github.com/fatih-software) | 8 | 0 | [6](https://github.com/Iuppitter/ders-planlama/commits/main/?author=fatih-software) | 6 | CRUD API, otomatik kontrol, AI önerisinin kurallarla denetimi, kabul testleri |
-| Dokümantasyon/Sunum | [rtsar07](https://github.com/rtsar07) | 6 | 2 | [26](https://github.com/Iuppitter/ders-planlama/commits/main/?author=rtsar07) | 0 | Arayüz iskeleti ve dört ekran: öğrenci panosu, ders seçimi, AI önerileri, danışman |
+| Dokümantasyon/Sunum | [rtsar07](https://github.com/rtsar07) | 8 | 0 | [35](https://github.com/Iuppitter/ders-planlama/commits/main/?author=rtsar07) | 0 | Arayüz iskeleti ve dört ekran: öğrenci panosu, ders seçimi, AI önerileri, danışman |
 
 Her üyenin kod içeren en az bir katkısı vardır.
 
 Listeyi okurken bilinmesi gerekenler:
 
 - P3-01, P3-02, P3-03, P3-10 ve P3-11 Analist rolünün işleridir; Lider'in hesabından gönderilmiştir ve orada sayılmıştır.
-- Dokümantasyon/Sunum rolünün çalışması PR açılmadan doğrudan `main` dalına yüklenmiştir. Kanıtı aşağıdaki commit'lerdir. 26 commit'in 11'i, yeniden yüklenecek dosyaların silinmesidir.
+- Dokümantasyon/Sunum rolünün çalışması PR açılmadan doğrudan `main` dalına yüklenmiştir. Kanıtı aşağıdaki commit'lerdir. 35 commit'in 15'i, yeniden yüklenecek dosyaların silinmesidir.
+- Demo senaryosu ve bu liste 54 ve 55 numaralı PR'larla eklendi. İkisi bitmiş iş sayıldı; commit'leri aşağıdaki listede yoktur, PR sayfalarında görülür.
 - Satır sayısı karşılaştırması bilerek verilmedi; paket kilidi, görseller ve yeniden yüklenen dosyalar sayıyı yanıltır.
 
 ## Lider (`Iuppitter`)
@@ -35,11 +36,11 @@ Listeyi okurken bilinmesi gerekenler:
 - [P3-10 Kural motoru](https://github.com/Iuppitter/ders-planlama/issues/14)
 - [P3-11 AI girdi/çıktı ve mahremiyet tasarımı](https://github.com/Iuppitter/ders-planlama/issues/15)
 - [P3-13 AI öneri servisi](https://github.com/Iuppitter/ders-planlama/issues/17)
+- [P3-22.1 Demo senaryosu ve provası](https://github.com/Iuppitter/ders-planlama/issues/30)
+- [P3-23 Katkı kontrolü](https://github.com/Iuppitter/ders-planlama/issues/31)
 
 ### Açık işleri
 
-- [P3-22.1 Demo senaryosu ve provası](https://github.com/Iuppitter/ders-planlama/issues/30)
-- [P3-23 Katkı kontrolü](https://github.com/Iuppitter/ders-planlama/issues/31)
 - [P3-24 Sürüm, LMS teslimi ve canlı demo](https://github.com/Iuppitter/ders-planlama/issues/32)
 
 ### PR'lar
@@ -54,6 +55,8 @@ Listeyi okurken bilinmesi gerekenler:
 - [40: P3-07 Prisma şeması, migration ve örnek veri](https://github.com/Iuppitter/ders-planlama/pull/40)
 - [41: P3-10 Kural motoru](https://github.com/Iuppitter/ders-planlama/pull/41)
 - [49: P3-13 AI öneri servisi](https://github.com/Iuppitter/ders-planlama/pull/49)
+- [54: P3-22.1 Demo senaryosu](https://github.com/Iuppitter/ders-planlama/pull/54)
+- [55: P3-23 Katkı kontrolü](https://github.com/Iuppitter/ders-planlama/pull/55)
 
 ### Commit'ler
 
@@ -134,9 +137,6 @@ Listeyi okurken bilinmesi gerekenler:
 - [P3-14 Öneri, gerekçe ve geri bildirim ekranı](https://github.com/Iuppitter/ders-planlama/issues/18)
 - [P3-15.2 Danışman ekranı](https://github.com/Iuppitter/ders-planlama/issues/21)
 - [P3-18 AI akışı ve ekran belgesi](https://github.com/Iuppitter/ders-planlama/issues/24)
-
-### Açık işleri
-
 - [P3-21 README ve kullanıcı kılavuzu](https://github.com/Iuppitter/ders-planlama/issues/28)
 - [P3-22 Grup raporu ve sunum](https://github.com/Iuppitter/ders-planlama/issues/29)
 
@@ -161,4 +161,9 @@ PR yok; dosyalar doğrudan `main` dalına yüklendi.
 - [`a55fdfc`](https://github.com/Iuppitter/ders-planlama/commit/a55fdfc) Stil güncellemesi
 - [`860c9b8`](https://github.com/Iuppitter/ders-planlama/commit/860c9b8) Kullanıcı kılavuzu (P3-18)
 - [`6c9b659`](https://github.com/Iuppitter/ders-planlama/commit/6c9b659) Ekran görüntüleri (P3-18)
-- Yeniden yükleme öncesi silmeler: [`2b302c4`](https://github.com/Iuppitter/ders-planlama/commit/2b302c4), [`69e6c63`](https://github.com/Iuppitter/ders-planlama/commit/69e6c63), [`5fbbe26`](https://github.com/Iuppitter/ders-planlama/commit/5fbbe26), [`ba7522d`](https://github.com/Iuppitter/ders-planlama/commit/ba7522d), [`e3c5cfb`](https://github.com/Iuppitter/ders-planlama/commit/e3c5cfb), [`70e891a`](https://github.com/Iuppitter/ders-planlama/commit/70e891a), [`948d2be`](https://github.com/Iuppitter/ders-planlama/commit/948d2be), [`6c2a916`](https://github.com/Iuppitter/ders-planlama/commit/6c2a916), [`9c235ab`](https://github.com/Iuppitter/ders-planlama/commit/9c235ab), [`70223ff`](https://github.com/Iuppitter/ders-planlama/commit/70223ff), [`d712df3`](https://github.com/Iuppitter/ders-planlama/commit/d712df3)
+- [`cd7159e`](https://github.com/Iuppitter/ders-planlama/commit/cd7159e) README (P3-21)
+- [`723af79`](https://github.com/Iuppitter/ders-planlama/commit/723af79) Kullanıcı kılavuzu güncellemesi (P3-21)
+- [`5911845`](https://github.com/Iuppitter/ders-planlama/commit/5911845) README güncellemesi (P3-21, P3-22)
+- [`11f3d9d`](https://github.com/Iuppitter/ders-planlama/commit/11f3d9d) Sonuç raporu ve sunum planı (P3-22)
+- [`8ee370f`](https://github.com/Iuppitter/ders-planlama/commit/8ee370f) Kullanıcı kılavuzu güncellemesi
+- Yeniden yükleme öncesi silmeler: [`2b302c4`](https://github.com/Iuppitter/ders-planlama/commit/2b302c4), [`69e6c63`](https://github.com/Iuppitter/ders-planlama/commit/69e6c63), [`5fbbe26`](https://github.com/Iuppitter/ders-planlama/commit/5fbbe26), [`ba7522d`](https://github.com/Iuppitter/ders-planlama/commit/ba7522d), [`e3c5cfb`](https://github.com/Iuppitter/ders-planlama/commit/e3c5cfb), [`70e891a`](https://github.com/Iuppitter/ders-planlama/commit/70e891a), [`948d2be`](https://github.com/Iuppitter/ders-planlama/commit/948d2be), [`6c2a916`](https://github.com/Iuppitter/ders-planlama/commit/6c2a916), [`9c235ab`](https://github.com/Iuppitter/ders-planlama/commit/9c235ab), [`70223ff`](https://github.com/Iuppitter/ders-planlama/commit/70223ff), [`d712df3`](https://github.com/Iuppitter/ders-planlama/commit/d712df3), [`8859025`](https://github.com/Iuppitter/ders-planlama/commit/8859025), [`51ae302`](https://github.com/Iuppitter/ders-planlama/commit/51ae302), [`e56b3af`](https://github.com/Iuppitter/ders-planlama/commit/e56b3af), [`27b5642`](https://github.com/Iuppitter/ders-planlama/commit/27b5642)
