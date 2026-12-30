@@ -75,7 +75,7 @@ Canlı AI önerisi almak için [Google AI Studio](https://aistudio.google.com/ap
 - [AI girdi, çıktı ve mahremiyet tasarımı](docs/analiz/04-ai-tasarimi.md)
 - [Gereksinim ve test eşleştirmesi](docs/analiz/05-test-eslestirmesi.md)
 - [Veri modeli](docs/veri-modeli.md)
-- [Ekran taslakları (wireframe)](docs/ekran-taslaklari.md)
+- [Ekran taslakları (wireframe)](docs/ekran-taslaklari/)
 - [Kullanıcı kılavuzu ve AI şeffaflık notu](docs/kullanici-kilavuzu.md)
 - [Sonuç raporu ve sunum planı](docs/sonuc-raporu-ve-sunum.md)
 - [AI değerlendirme vakaları](docs/test/ai-degerlendirme-vakalari.md)

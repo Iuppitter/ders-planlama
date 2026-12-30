@@ -145,5 +145,5 @@ Hiçbir AI hatası mevcut dönem planınızı değiştirmez. Her durumda **`← 
 - [AI girdi, çıktı ve mahremiyet tasarımı](analiz/04-ai-tasarimi.md)
 - [Örnek akademik kurallar](analiz/03-ornek-kurallar.md)
 - [Gereksinimler ve kabul kriterleri](analiz/02-gereksinimler.md)
-- [Ekran taslakları (wireframe)](ekran-taslaklari.md)
+- [Ekran taslakları (wireframe)](ekran-taslaklari/)
 - [Risk kaydı](risk-kaydi.md)
