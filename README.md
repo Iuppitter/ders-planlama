@@ -2,6 +2,8 @@
 
 Öğrencinin dönem planını kurduğu, kural motorunun planı denetlediği ve yapay zekânın gerekçeli öneri verdiği web uygulaması.
 
+**Canlı önizleme:** [ders-planlama.onrender.com](https://ders-planlama.onrender.com) (parola gerekmez; ilk açılış bir dakikayı aşabilir, örnek veri zaman zaman başa döner)
+
 Bütün dersler, kurallar ve öğrenciler varsayımsaldır. Öneriler ve onaylar resmî akademik karar değildir.
 
 ## Gereksinimler
