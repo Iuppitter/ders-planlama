@@ -67,4 +67,4 @@ Provada bütün adımlar gerçek AI anahtarıyla baştan sona yapılır. Yedek a
 
 | Tarih | Katılanlar (rol) | Süre | Gerçek AI önerisi alındı mı? | Yedek akış denendi mi? | Düzeltilecekler |
 | --- | --- | --- | --- | --- | --- |
-| | | | | | |
+| 30.12.2026 | Lider | 8 dk (7. adım ayrıca denendi) | Evet, `gemini-3.5-flash-lite` ([ekran görüntüsü](ekran-goruntuleri/prova-ai-onerisi.png)) | Evet, AI kapalı kopyada | Sunumdan önce 3001 adresindeki kopya da başlatılmalı |
